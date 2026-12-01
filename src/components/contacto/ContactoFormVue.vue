@@ -1,6 +1,20 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import apiClient from '@/api/axiosConfig';
+import { DEFAULT_WHATSAPP_CONFIG, obtenerConfiguracionWhatsApp } from '@/services/configuracionService';
+
+const whatsappNumero = ref(DEFAULT_WHATSAPP_CONFIG.numero);
+
+const whatsappPostSolicitudUrl = computed(() =>
+  `https://wa.me/${whatsappNumero.value}?text=Hola,%20acabo%20de%20enviar%20mi%20solicitud%20de%20informaci%C3%B3n`
+);
+
+onMounted(async () => {
+  const config = await obtenerConfiguracionWhatsApp();
+  if (config?.numero) {
+    whatsappNumero.value = config.numero;
+  }
+});
 
 const form = ref({
   nombreCompleto: '',
@@ -94,7 +108,7 @@ const resetForm = () => {
 
       <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
         <a
-          href="https://wa.me/51958344877?text=Hola,%20acabo%20de%20enviar%20mi%20solicitud%20de%20informaci%C3%B3n"
+          :href="whatsappPostSolicitudUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"

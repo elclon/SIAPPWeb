@@ -1,14 +1,14 @@
 import apiClient from '@/api/axiosConfig';
 
 export const DEFAULT_WHATSAPP_CONFIG = {
-  numero: '51958344877',
-  numeroFormateado: '+51 958 344 877',
+  numero: '51924979050',
+  numeroFormateado: '+51 924 979 050',
   mensajeGeneral: 'Hola, quisiera recibir información sobre SIAPP.',
   mensajeSoporte: 'Hola, necesito soporte técnico de SIAPP',
-  mensajeVentas: 'Hola, quisiera recibir información y asesoría sobre SIAPP.',
-  urlWhatsAppGeneral: 'https://wa.me/51958344877?text=Hola,%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20SIAPP.',
-  urlWhatsAppSoporte: 'https://wa.me/51958344877?text=Hola,%20necesito%20soporte%20t%C3%A9cnico%20de%20SIAPP',
-  urlWhatsAppVentas: 'https://wa.me/51958344877?text=Hola,%20quisiera%20recibir%20informaci%C3%B3n%20y%20asesor%C3%ADa%20sobre%20SIAPP.'
+  mensajeVentas: 'Hola, quisiera recibir información el ERP de Gestión Educativa SIAPP.',
+  urlWhatsAppGeneral: 'https://wa.me/51924979050?text=Hola,%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20SIAPP.',
+  urlWhatsAppSoporte: 'https://wa.me/51924979050?text=Hola,%20necesito%20soporte%20t%C3%A9cnico%20de%20SIAPP',
+  urlWhatsAppVentas: 'https://wa.me/51924979050?text=Hola,%20quisiera%20recibir%20informaci%C3%B3n%20y%20asesor%C3%ADa%20sobre%20SIAPP.'
 };
 
 let cachedConfig = null;
