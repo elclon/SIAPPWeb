@@ -1,0 +1,17 @@
+{
+  "name": "SIAPP — Sistema Integral Académico",
+  "short_name": "SIAPP",
+  "start_url": "/brochure",
+  "scope": "/brochure",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#F5F8FD",
+  "theme_color": "#001F48",
+  "icons": [
+    {
+      "src": "/images/sistema/isotipoazul.png",
+      "sizes": "88x96",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+/* ==========================================================================
+   SIAPP — Brochure Interactivo Horizontal Tipo Libro (Pantalla Completa)
+   Paleta fiel: Navy #001F48 · Blue #1D63D6 · Orange #FF7300 · Studio Pearl #F5F8FD
+   ========================================================================== */
+
+:root {
+  --siapp-navy-deep: #041533;
+  --siapp-navy: #001F48;
+  --siapp-navy-ui: #013267;
+  --siapp-blue: #1D63D6;
+  --siapp-blue-bright: #2563EB;
+  --siapp-orange: #FF7300;
+  --siapp-orange-hover: #E66200;
+  --siapp-emerald: #059669;
+  --siapp-pearl: #F5F8FD;
+}
+
+html,
+body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: pan-x;
+  background: #F4F8FE;
+}
+
+.brochure-book-app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 12% 6%, #E8F1FF 0%, #F6F9FE 36%, #FFFFFF 70%, #EEF4FC 100%);
+  color: #0F172A;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+.brochure-book-app h1,
+.brochure-book-app h2,
+.brochure-book-app h3,
+.brochure-book-app h4,
+.brochure-heading {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   ESCENARIO 3D DEL LIBRO (PERSPECTIVA + PÁGINAS HORIZONTALES)
+   ========================================================================== */
+.book-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  perspective: 2200px;
+  overflow: hidden;
+}
+
+.book-sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  scrollbar-width: none;
+}
+
+.book-sheet::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lomo sutil del libro en el borde izquierdo/derecho */
+.book-spine-left {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  background: linear-gradient(90deg, rgba(0, 31, 72, 0.08) 0%, rgba(0, 31, 72, 0.02) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 30;
+}
+
+.book-spine-right {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  background: linear-gradient(270deg, rgba(0, 31, 72, 0.08) 0%, rgba(0, 31, 72, 0.02) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Animación 3D: Pasar página hacia ADELANTE (como pasar hoja de libro a la izquierda) */
+.book-next-enter-active,
+.book-next-leave-active,
+.book-prev-enter-active,
+.book-prev-leave-active {
+  transition:
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.52s ease;
+  will-change: transform, opacity;
+}
+
+.book-next-enter-active {
+  transform-origin: left center;
+  z-index: 20;
+}
+
+.book-next-leave-active {
+  transform-origin: left center;
+  z-index: 10;
+}
+
+.book-next-enter-from {
+  transform: translateX(72%) rotateY(-18deg) scale(0.95);
+  opacity: 0;
+}
+
+.book-next-enter-to {
+  transform: translateX(0) rotateY(0deg) scale(1);
+  opacity: 1;
+}
+
+.book-next-leave-from {
+  transform: translateX(0) rotateY(0deg) scale(1);
+  opacity: 1;
+}
+
+.book-next-leave-to {
+  transform: translateX(-34%) rotateY(22deg) scale(0.94);
+  opacity: 0;
+  filter: brightness(0.94);
+}
+
+/* Animación 3D: Pasar página hacia ATRÁS (regresar hoja del libro a la derecha) */
+.book-prev-enter-active {
+  transform-origin: right center;
+  z-index: 20;
+}
+
+.book-prev-leave-active {
+  transform-origin: right center;
+  z-index: 10;
+}
+
+.book-prev-enter-from {
+  transform: translateX(-72%) rotateY(18deg) scale(0.95);
+  opacity: 0;
+}
+
+.book-prev-enter-to {
+  transform: translateX(0) rotateY(0deg) scale(1);
+  opacity: 1;
+}
+
+.book-prev-leave-from {
+  transform: translateX(0) rotateY(0deg) scale(1);
+  opacity: 1;
+}
+
+.book-prev-leave-to {
+  transform: translateX(34%) rotateY(-22deg) scale(0.94);
+  opacity: 0;
+  filter: brightness(0.94);
+}
+
+/* ==========================================================================
+   ELEMENTOS DE ESTUDIO (INSPIRADOS EN SMOOTHAI Y NEXTGEN GRAPHICS)
+   ========================================================================== */
+.studio-dots {
+  background-image: radial-gradient(rgba(29, 99, 214, 0.22) 1.35px, transparent 1.35px);
+  background-size: 14px 14px;
+}
+
+.studio-dots-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.3px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+
+.studio-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  box-shadow:
+    0 12px 30px -16px rgba(0, 31, 72, 0.14),
+    0 3px 10px -4px rgba(0, 31, 72, 0.05);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.studio-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.38);
+  box-shadow:
+    0 20px 40px -16px rgba(0, 31, 72, 0.2),
+    0 6px 14px -6px rgba(37, 99, 235, 0.1);
+}
+
+/* Tarjetas colgantes estilo NextGen Graphics */
+.hanging-rail {
+  position: relative;
+}
+
+.hanging-rail::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 4%;
+  right: 4%;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(29, 99, 214, 0.2) 0%, #1D63D6 18%, #001F48 50%, #1D63D6 82%, rgba(29, 99, 214, 0.2) 100%);
+  border-radius: 999px;
+  z-index: 1;
+}
+
+.hanging-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 3px solid #1D63D6;
+  background: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(0, 31, 72, 0.15);
+  margin: 0 auto -11px auto;
+  position: relative;
+  z-index: 3;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.hanging-card-wrap:hover .hanging-ring {
+  transform: scale(1.14);
+  border-color: #FF7300;
+}
+
+.hanging-card {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 18px;
+  box-shadow:
+    0 18px 36px -18px rgba(0, 31, 72, 0.18),
+    0 4px 12px -6px rgba(0, 31, 72, 0.06);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.hanging-card-wrap:hover .hanging-card {
+  transform: translateY(-6px);
+  border-color: rgba(29, 99, 214, 0.45);
+  box-shadow:
+    0 26px 46px -18px rgba(0, 31, 72, 0.24),
+    0 8px 18px -8px rgba(37, 99, 235, 0.14);
+}
+
+/* Nodos orbitales clicables (inspirados en SmoothAi) */
+.orbital-node {
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbital-node:hover {
+  transform: translateY(-5px) scale(1.04);
+}
+
+.orbital-node__circle {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(29, 99, 214, 0.18);
+  box-shadow:
+    0 12px 26px -10px rgba(0, 31, 72, 0.18),
+    0 0 0 5px rgba(255, 255, 255, 0.68);
+  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbital-node:hover .orbital-node__circle {
+  background: linear-gradient(145deg, #1D63D6 0%, #001F48 100%);
+  border-color: #1D63D6;
+  color: #FFFFFF;
+  box-shadow:
+    0 18px 32px -10px rgba(29, 99, 214, 0.42),
+    0 0 0 7px rgba(37, 99, 235, 0.14);
+}
+
+.orbital-node:hover .orbital-node__circle i {
+  color: #FFFFFF !important;
+}
+
+.orbital-node--featured .orbital-node__circle {
+  background: linear-gradient(145deg, #2563EB 0%, #001F48 100%);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 16px 32px -8px rgba(29, 99, 214, 0.42),
+    0 0 0 6px rgba(37, 99, 235, 0.14);
+}
+
+/* Destello Spotlight al saltar a un elemento */
+@keyframes brochureSpotlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 115, 0, 0.55), 0 18px 36px -14px rgba(0, 31, 72, 0.18);
+    border-color: #FF7300;
+  }
+  45% {
+    box-shadow: 0 0 0 12px rgba(255, 115, 0, 0), 0 24px 46px -12px rgba(37, 99, 235, 0.25);
+    border-color: #2563EB;
+  }
+  100% {
+    box-shadow: 0 12px 30px -16px rgba(0, 31, 72, 0.14);
+  }
+}
+
+.is-spotlight {
+  animation: brochureSpotlight 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Flotación suave */
+@keyframes studioFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-studio-float {
+  animation: studioFloat 5.2s ease-in-out infinite;
+}
+
+/* Transiciones internas de pestañas / roles */
+.panel-morph-enter-active,
+.panel-morph-leave-active {
+  transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel-morph-enter-from {
+  opacity: 0;
+  transform: translateX(14px) scale(0.985);
+}
+
+.panel-morph-leave-to {
+  opacity: 0;
+  transform: translateX(-10px) scale(0.985);
+}
+
+.lightbox-fade-enter-active,
+.lightbox-fade-leave-active {
+  transition: opacity 0.24s ease;
+}
+
+.lightbox-fade-enter-from,
+.lightbox-fade-leave-to {
+  opacity: 0;
+}
+
+/* Mockup Laptop realista compacto */
+.brochure-laptop__lid {
+  background: linear-gradient(145deg, #1E293B 0%, #0B1220 100%);
+  border-radius: 16px 16px 4px 4px;
+  padding: 7px 7px 6px 7px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 26px 56px -20px rgba(0, 31, 72, 0.34),
+    0 10px 20px -10px rgba(0, 31, 72, 0.15);
+}
+
+.brochure-laptop__base {
+  height: 10px;
+  margin: 0 -12px;
+  background: linear-gradient(180deg, #CBD5E1 0%, #94A3B8 48%, #475569 100%);
+  border-radius: 2px 2px 12px 12px;
+  position: relative;
+  box-shadow: 0 12px 24px -8px rgba(0, 31, 72, 0.28);
+}
+
+.brochure-laptop__base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 3.5px;
+  background: #64748B;
+  border-radius: 0 0 4px 4px;
+}
+
+/* Indicador táctil lateral para pasar hoja (visibilidad controlada por Tailwind hidden md:flex) */
+.book-arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  color: #001F48;
+  box-shadow: 0 10px 26px -8px rgba(0, 31, 72, 0.22);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.book-arrow-btn:hover:not(:disabled) {
+  background: #001F48;
+  color: #FFFFFF;
+  border-color: #001F48;
+  transform: scale(1.08);
+}
+
+.book-arrow-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* Etiqueta colgante promocional 2027 (inspirada en hang-tag con balanceo suave) */
+@keyframes hangTagSwing {
+  0%, 100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(2.6deg);
+  }
+}
+
+.promo-hang-tag {
+  transform-origin: top center;
+  animation: hangTagSwing 5.2s ease-in-out infinite;
+  filter: drop-shadow(0 18px 24px rgba(0, 31, 72, 0.22));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.promo-hang-tag:hover {
+  animation-play-state: paused;
+  filter: drop-shadow(0 24px 30px rgba(255, 115, 0, 0.34));
+}
+
+.promo-hang-tag__body {
+  background: linear-gradient(155deg, #FF7D0A 0%, #FF6500 58%, #E85200 100%);
+  position: relative;
+}
+
+.promo-hang-tag__inner {
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 10px;
+}
+
+.promo-hang-tag__stub {
+  background: linear-gradient(135deg, #001F48 0%, #0A3370 100%);
+  border-top: 2px dashed rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-next-enter-active,
+  .book-next-leave-active,
+  .book-prev-enter-active,
+  .book-prev-leave-active {
+    transition-duration: 0.15s;
+  }
+  .animate-studio-float,
+  .promo-hang-tag {
+    animation: none;
+  }
+}
