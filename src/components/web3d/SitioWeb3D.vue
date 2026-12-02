@@ -20,21 +20,21 @@ import {
 
 const waConfig = ref({ ...DEFAULT_WHATSAPP_CONFIG });
 
-// 13 Escenas 3D Interactivas (incluye Nosotros)
+// 13 Escenas 3D Interactivas (incluye Nosotros y marca de agua contextual)
 const web3DSections = [
-  { id: 'inicio', label: 'Inicio', icon: 'fa-light fa-house', group: 'inicio' },
-  { id: 'desafio', label: 'El Desafío', icon: 'fa-light fa-bolt', group: 'plataforma' },
-  { id: 'ciclo', label: 'Ciclo Educativo', icon: 'fa-light fa-arrows-spin', group: 'plataforma' },
-  { id: 'circuito', label: 'Circuito Modular', icon: 'fa-light fa-microchip', group: 'plataforma' },
-  { id: 'academico', label: 'Académico & Notas', icon: 'fa-light fa-graduation-cap', group: 'modulos' },
-  { id: 'aula-virtual', label: 'Aula Virtual Propia', icon: 'fa-light fa-chalkboard-user', group: 'modulos' },
-  { id: 'pagos-online', label: 'Pagos Online & Vouchers', icon: 'fa-light fa-credit-card', group: 'modulos' },
-  { id: 'sunat', label: 'SUNAT & Cajas', icon: 'fa-light fa-file-invoice-dollar', group: 'modulos' },
-  { id: 'carnets-bi', label: 'Carnets, Certificados & BI', icon: 'fa-light fa-id-card', group: 'modulos' },
-  { id: 'portales', label: 'Portales 360°', icon: 'fa-light fa-users-class', group: 'plataforma' },
-  { id: 'nosotros', label: 'Nosotros', icon: 'fa-light fa-building-columns', group: 'nosotros' },
-  { id: 'beneficios', label: 'Beneficios & Soporte', icon: 'fa-light fa-award', group: 'beneficios' },
-  { id: 'contacto', label: 'Contacto', icon: 'fa-light fa-paper-plane', group: 'contacto' }
+  { id: 'inicio', label: 'Inicio', icon: 'fa-light fa-house', group: 'inicio', watermark: 'GESTIONA • ENSEÑA • RECAUDA' },
+  { id: 'desafio', label: 'El Desafío', icon: 'fa-light fa-bolt', group: 'plataforma', watermark: 'ORDEN • CONTROL • CRECIMIENTO' },
+  { id: 'ciclo', label: 'Ciclo Educativo', icon: 'fa-light fa-arrows-spin', group: 'plataforma', watermark: 'ADMISIÓN • AULA • EGRESO' },
+  { id: 'circuito', label: 'Circuito Modular', icon: 'fa-light fa-microchip', group: 'plataforma', watermark: 'SIAPP • CORE • 100% WEB' },
+  { id: 'academico', label: 'Académico & Notas', icon: 'fa-light fa-graduation-cap', group: 'modulos', watermark: 'PLANES • HORARIOS • NOTAS' },
+  { id: 'aula-virtual', label: 'Aula Virtual Propia', icon: 'fa-light fa-chalkboard-user', group: 'modulos', watermark: 'LECCIONES • TAREAS • EXÁMENES' },
+  { id: 'pagos-online', label: 'Pagos Online & Vouchers', icon: 'fa-light fa-credit-card', group: 'modulos', watermark: 'TARJETA • YAPE • VOUCHERS' },
+  { id: 'sunat', label: 'SUNAT & Cajas', icon: 'fa-light fa-file-invoice-dollar', group: 'modulos', watermark: 'SUNAT • XML • ARQUEOS' },
+  { id: 'carnets-bi', label: 'Carnets, Certificados & BI', icon: 'fa-light fa-id-card', group: 'modulos', watermark: 'CARNETS • QR • REPORTES' },
+  { id: 'portales', label: 'Portales 360°', icon: 'fa-light fa-users-class', group: 'plataforma', watermark: 'ADMIN • DOCENTE • ALUMNO' },
+  { id: 'nosotros', label: 'Nosotros', icon: 'fa-light fa-building-columns', group: 'nosotros', watermark: 'XERTIC • INGENIERÍA • FUTURO' },
+  { id: 'beneficios', label: 'Beneficios & Soporte', icon: 'fa-light fa-award', group: 'beneficios', watermark: 'CONFIANZA • SOPORTE • CALIDAD' },
+  { id: 'contacto', label: 'Contacto', icon: 'fa-light fa-paper-plane', group: 'contacto', watermark: 'SIAPP • DEMO • PERÚ' }
 ];
 
 const plataformaSubmenu = [
@@ -60,6 +60,9 @@ const openDropdown = ref<'plataforma' | 'modulos' | null>(null);
 const mobileMenuOpen = ref(false);
 
 const currentGroup = computed(() => web3DSections[currentPage.value]?.group ?? 'inicio');
+const currentWatermark = computed(
+  () => web3DSections[currentPage.value]?.watermark ?? 'GESTIONA • ENSEÑA • RECAUDA'
+);
 
 function toggleDropdown(menu: 'plataforma' | 'modulos') {
   openDropdown.value = openDropdown.value === menu ? null : menu;
@@ -478,7 +481,7 @@ onUnmounted(() => {
          BARRA SUPERIOR EN UNA SOLA FILA (LOGO · MENÚ CON SUBMENÚS · TELÉFONO Y ACCIONES)
          =================================================================== -->
     <header data-header-nav class="relative z-50 shrink-0 h-14 px-3 sm:px-5 backdrop-blur-md flex items-center justify-between gap-2">
-      <!-- IZQUIERDA: Logo SIAPP + Contador discreto -->
+      <!-- IZQUIERDA: Logo SIAPP -->
       <div class="flex items-center gap-2 shrink-0">
         <button
           type="button"
@@ -489,11 +492,6 @@ onUnmounted(() => {
           <img src="/images/sistema/isotipoazul.png" alt="SIAPP" class="h-7 w-auto shrink-0 group-hover:scale-105 transition-transform" />
           <img src="/images/sistema/letraslogo.png" alt="SIAPP Digitalización Educativa" class="h-6 w-auto object-contain hidden sm:block" />
         </button>
-
-        <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-blue-50 border border-blue-100 text-[10.5px] font-extrabold text-[#001F48] siapp-heading shrink-0">
-          <span>{{ currentPageNumber }}</span>
-          <span class="text-slate-400 font-normal">/{{ totalPagesFormatted }}</span>
-        </span>
       </div>
 
       <!-- CENTRO: Menú de Navegación a la altura del Logo (entre Logo y Teléfono) -->
@@ -742,9 +740,14 @@ onUnmounted(() => {
     </header>
 
     <!-- ===================================================================
-         ESCENARIO PRINCIPAL 3D (12 ESCENAS A PANTALLA COMPLETA SIN SCROLL)
+         ESCENARIO PRINCIPAL 3D (13 ESCENAS A PANTALLA COMPLETA SIN SCROLL)
          =================================================================== -->
     <main class="stage-3d">
+      <!-- Marca de Agua Tipográfica Gigante Contextual (Estilo Editorial NextGuide) -->
+      <div :key="`wm-${currentPage}`" aria-hidden="true" class="scene-watermark">
+        {{ currentWatermark }}
+      </div>
+
       <button
         type="button"
         @click="prevPage"
@@ -813,7 +816,7 @@ onUnmounted(() => {
             </div>
           </a>
 
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col items-center">
+          <div class="relative z-10 scene-stage-inner flex flex-col items-center">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-blue-200/80 shadow-xs text-[10.5px] sm:text-xs font-bold text-[#001F48] mb-2">
               <span class="w-1.5 h-1.5 rounded-full bg-[#FF7300] animate-pulse"></span>
               <span>Gestiona · Enseña · Recauda — 100% Web</span>
@@ -897,7 +900,7 @@ onUnmounted(() => {
             </div>
 
             <!-- Barra Blanca de 4 Pilares -->
-            <div class="mt-5 sm:mt-6 w-full card-3d rounded-2xl p-3 sm:p-3.5 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="mt-5 sm:mt-6 w-full card-3d rounded-2xl p-3 sm:p-3.5 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 assemble-up assemble-delay-5 assemble-items-stagger">
               <button
                 v-for="(pillar, idx) in heroTrustPillars"
                 :key="pillar.title"
@@ -923,7 +926,7 @@ onUnmounted(() => {
         <section v-else-if="currentPage === 1" key="page-1" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
           <div class="pointer-events-none absolute top-8 right-10 w-24 h-24 studio-dots opacity-55 hidden sm:block"></div>
 
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4 sm:gap-5">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4 sm:gap-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
               <div class="lg:col-span-7 assemble-left assemble-delay-3">
                 <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF7300] mb-1.5">
@@ -1028,7 +1031,7 @@ onUnmounted(() => {
              ESCENA 03 — CONOCE SIAPP (CICLO DE 5 ETAPAS + INSTITUCIONES)
              =============================================================== -->
         <section v-else-if="currentPage === 2" key="page-2" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
               <div>
                 <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D63D6] mb-1">
@@ -1130,7 +1133,7 @@ onUnmounted(() => {
           <div class="pointer-events-none absolute top-10 left-12 w-24 h-24 studio-dots opacity-50 hidden sm:block"></div>
           <div class="pointer-events-none absolute bottom-12 right-12 w-24 h-24 studio-dots opacity-50 hidden sm:block"></div>
 
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4">
             <div class="text-center max-w-2xl mx-auto">
               <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D63D6] mb-1">
                 <span class="w-5 h-0.5 bg-[#1D63D6] rounded-full"></span>
@@ -1146,7 +1149,7 @@ onUnmounted(() => {
             </div>
 
             <!-- Hub Circuito con Líneas SVG Animadas -->
-            <div class="relative rounded-3xl p-4 sm:p-6 bg-gradient-to-b from-[#EAF3FF]/95 via-white to-[#EAF2FF]/90 border border-blue-200/80 shadow-xl">
+            <div>
               <svg class="hidden lg:block pointer-events-none absolute inset-0 w-full h-full z-0" viewBox="0 0 1000 340" fill="none" preserveAspectRatio="none">
                 <path d="M 275 68 L 365 68 L 400 135 L 430 135" :stroke="activeCircuitId === 'academico' ? '#FF7300' : '#2563EB'" :stroke-width="activeCircuitId === 'academico' ? 2.8 : 1.7" class="arc-animated" />
                 <path d="M 275 170 L 420 170" :stroke="activeCircuitId === 'aula-virtual' ? '#FF7300' : '#2563EB'" :stroke-width="activeCircuitId === 'aula-virtual' ? 2.8 : 1.7" class="arc-animated" />
@@ -1258,7 +1261,7 @@ onUnmounted(() => {
              ESCENA 05 — ACADÉMICO & SIMULADOR DE NOTAS POR PROGRAMA
              =============================================================== -->
         <section v-else-if="currentPage === 4" key="page-4" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4">
             <div>
               <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF7300] mb-1">
                 <span class="w-5 h-0.5 bg-[#FF7300] rounded-full"></span>
@@ -1369,7 +1372,7 @@ onUnmounted(() => {
         <section v-else-if="currentPage === 5" key="page-5" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
           <div class="pointer-events-none absolute top-10 right-12 w-24 h-24 studio-dots opacity-50 hidden sm:block"></div>
 
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
               <div>
                 <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D63D6] mb-1">
@@ -1519,7 +1522,7 @@ onUnmounted(() => {
              ESCENA 07 — COBRANZAS EN LÍNEA, TARJETA/YAPE, VOUCHERS Y CORREOS
              =============================================================== -->
         <section v-else-if="currentPage === 6" key="page-6" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
               <div>
                 <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-600 mb-1">
@@ -1651,7 +1654,7 @@ onUnmounted(() => {
              ESCENA 08 — FACTURACIÓN SUNAT & CAJAS MULTI-SEDE
              =============================================================== -->
         <section v-else-if="currentPage === 7" key="page-7" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
               <div>
                 <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D63D6] mb-1">
@@ -1750,7 +1753,7 @@ onUnmounted(() => {
              ESCENA 09 — CARNETIZACIÓN, ASISTENCIA, CERTIFICADOS Y REPORTES BI
              =============================================================== -->
         <section v-else-if="currentPage === 8" key="page-8" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
               <div>
                 <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF7300] mb-1">
@@ -1843,7 +1846,7 @@ onUnmounted(() => {
              ESCENA 10 — PORTALES CONECTADOS 360° POR ROL
              =============================================================== -->
         <section v-else-if="currentPage === 9" key="page-9" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
               <div>
                 <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF7300] mb-1">
@@ -1959,7 +1962,7 @@ onUnmounted(() => {
           <div class="pointer-events-none absolute top-10 right-12 w-24 h-24 studio-dots opacity-50 hidden sm:block"></div>
           <div class="pointer-events-none absolute bottom-12 left-12 w-20 h-20 studio-dots opacity-45 hidden sm:block"></div>
 
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-4">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-4">
             <div class="text-center max-w-3xl mx-auto">
               <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF7300] mb-1">
                 <span class="w-5 h-0.5 bg-[#FF7300] rounded-full"></span>
@@ -2021,7 +2024,7 @@ onUnmounted(() => {
                   </button>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 assemble-items-stagger">
                   <div class="rounded-2xl bg-white/[0.06] border border-white/12 p-4 space-y-1.5">
                     <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-xl">
                       <i class="fa-light fa-server"></i>
@@ -2061,7 +2064,7 @@ onUnmounted(() => {
              ESCENA 12 — ¿POR QUÉ ELEGIR SIAPP? (Radial Webvie) & SOPORTE
              =============================================================== -->
         <section v-else-if="currentPage === 11" key="page-11" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-3.5">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-3.5">
             <div class="text-center">
               <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D63D6] mb-1">
                 <span class="w-5 h-0.5 bg-[#1D63D6] rounded-full"></span>
@@ -2144,7 +2147,7 @@ onUnmounted(() => {
                 </a>
               </div>
 
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-3">
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-3 assemble-items-stagger">
                 <div v-for="ch in supportChannels" :key="ch.title" class="rounded-xl bg-white/[0.06] border border-white/10 p-2.5 flex items-start gap-2.5">
                   <div :class="['w-8 h-8 rounded-lg flex items-center justify-center text-sm shrink-0', ch.accent]"><i :class="ch.icon"></i></div>
                   <div>
@@ -2161,7 +2164,7 @@ onUnmounted(() => {
              ESCENA 13 — CONTACTO DIRECTO, FORMULARIO REAL Y PORTAL CLIENTES
              =============================================================== -->
         <section v-else key="page-12" class="scene-3d px-4 sm:px-8 md:px-16 py-3 sm:py-4">
-          <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col gap-3.5">
+          <div class="relative z-10 scene-stage-inner flex flex-col gap-3.5">
             <div class="rounded-3xl bg-gradient-to-br from-[#031430] via-[#001F48] to-[#0B3578] text-white p-5 sm:p-7 shadow-2xl relative overflow-hidden">
               <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#FF7300]/22 blur-3xl"></div>
               <div class="pointer-events-none absolute top-6 right-8 w-24 h-20 studio-dots-light opacity-35 hidden sm:block"></div>
