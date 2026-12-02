@@ -1,53 +1,47 @@
 ---
-// Componente de Sección: El mejor Soporte Técnico
+// Componente de Sección: El mejor Soporte Técnico (SIAPP Studio)
 import { obtenerConfiguracionWhatsApp } from '../../services/configuracionService';
 
 const config = await obtenerConfiguracionWhatsApp();
 ---
 
-<section class="py-16 sm:py-24 bg-gradient-to-b from-slate-50/70 via-white to-slate-50/70 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 border-t border-slate-200/80 dark:border-slate-800 relative overflow-hidden transition-colors duration-200">
-  <!-- Decoración de Fondo Suave -->
-  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none overflow-hidden -z-10">
-    <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-100/40 dark:bg-blue-950/20 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/2 -right-24 w-96 h-96 bg-emerald-100/30 dark:bg-emerald-950/20 rounded-full blur-3xl"></div>
-  </div>
+<section id="soporte" class="py-18 sm:py-24 siapp-studio-bg border-b border-slate-200/80 dark:border-slate-800/80 relative overflow-hidden transition-colors duration-200">
+  <div class="pointer-events-none absolute top-12 right-12 w-24 h-24 siapp-dots opacity-50 hidden lg:block"></div>
+  <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-[#1D63D6]/10 rounded-full blur-3xl"></div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Encabezado de la Sección -->
-    <div class="text-center max-w-3xl mx-auto mb-14 sm:mb-16 space-y-3">
-      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60 uppercase tracking-wider">
-        <i class="fa-solid fa-headset text-blue-600 dark:text-blue-400"></i>
+    <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-slate-900 text-[#001F48] dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/70 uppercase tracking-wider shadow-xs">
+        <i class="fa-solid fa-headset text-[#FF7300]"></i>
         <span>Acompañamiento Permanente</span>
       </span>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight font-heading">
-        El mejor Soporte Técnico
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#001F48] dark:text-white tracking-tight font-heading">
+        Capacitación guiada y <span class="text-[#1D63D6] dark:text-blue-400">soporte técnico real</span>
       </h2>
-      <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
-        Tu institución nunca se detiene. Contamos con un equipo de ingenieros y
-        especialistas dedicados a brindarte atención inmediata por el canal que
-        tú prefieras.
+      <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+        Tu institución nunca se detiene. Contamos con ingenieros y especialistas dedicados a brindarte atención inmediata por el canal que prefieras.
       </p>
     </div>
 
     <!-- Cuadrícula de Canales de Soporte (4 Columnas) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- CANAL 1: LLAMADAS -->
-      <div class="bg-white dark:bg-slate-900/90 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+      <div class="siapp-studio-card rounded-2xl p-6 flex flex-col justify-between group">
         <div class="space-y-4">
-          <div class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/40 flex items-center justify-center text-blue-600 dark:text-blue-400 text-2xl group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300 shadow-xs">
+          <div class="w-13 h-13 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-800/60 flex items-center justify-center text-[#1D63D6] dark:text-blue-400 text-2xl group-hover:bg-[#001F48] group-hover:text-white transition-colors duration-300">
             <i class="fa-light fa-phone-volume"></i>
           </div>
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#1D63D6] dark:text-blue-400 block mb-1">
               Central Directa
             </span>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+            <h3 class="text-xl font-extrabold text-[#001F48] dark:text-white font-heading">
               Llamadas
             </h3>
           </div>
-          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
-            Atención telefónica directa con nuestros ingenieros de soporte para
-            resolver dudas operativas y consultas prioritarias al instante.
+          <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Atención telefónica directa con nuestros ingenieros de soporte para resolver dudas operativas y consultas prioritarias al instante.
           </p>
         </div>
 
@@ -55,7 +49,7 @@ const config = await obtenerConfiguracionWhatsApp();
           <a
             href={`tel:+${config.numero}`}
             data-tel-link
-            class="inline-flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
+            class="inline-flex items-center gap-2 text-xs font-extrabold text-[#001F48] dark:text-blue-300 hover:text-[#FF7300] transition-colors"
           >
             <span data-whatsapp-text="numeroFormateado">{config.numeroFormateado}</span>
             <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -63,55 +57,22 @@ const config = await obtenerConfiguracionWhatsApp();
         </div>
       </div>
 
-      <!-- CANAL 2: AYUDA EN LÍNEA -->
-      <div class="bg-white dark:bg-slate-900/90 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+      <!-- CANAL 2: WHATSAPP -->
+      <div class="siapp-studio-card rounded-2xl p-6 flex flex-col justify-between group">
         <div class="space-y-4">
-          <div class="w-14 h-14 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-100 dark:border-sky-900/40 flex items-center justify-center text-sky-600 dark:text-sky-400 text-2xl group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300 shadow-xs">
-            <i class="fa-light fa-comments-question-check"></i>
-          </div>
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 block mb-1">
-              Mesa de Ayuda
-            </span>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-              Ayuda en línea
-            </h3>
-          </div>
-          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
-            Plataforma digital con sistema de tickets, base de conocimientos,
-            tutoriales en video y guías paso a paso accesibles las 24 horas.
-          </p>
-        </div>
-
-        <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
-          <a
-            href="/contacto"
-            class="inline-flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 transition-colors"
-          >
-            <span>Centro de Ayuda</span>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- CANAL 3: WHATSAPP -->
-      <div class="bg-white dark:bg-slate-900/90 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-        <div class="space-y-4">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-2xl group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300 shadow-xs">
+          <div class="w-13 h-13 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-100 dark:border-emerald-800/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-2xl group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
             <i class="fa-brands fa-whatsapp"></i>
           </div>
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-1">
               Respuesta Rápida
             </span>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-              Whatsapp
+            <h3 class="text-xl font-extrabold text-[#001F48] dark:text-white font-heading">
+              WhatsApp Técnico
             </h3>
           </div>
-          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
-            Canal preferido por los usuarios: envía capturas de pantalla, audios
-            o preguntas rápidas y recibe respuesta ágil de nuestro equipo
-            técnico.
+          <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Canal preferido por los usuarios: envía capturas de pantalla, audios o preguntas rápidas y recibe respuesta ágil de nuestro equipo.
           </p>
         </div>
 
@@ -121,7 +82,7 @@ const config = await obtenerConfiguracionWhatsApp();
             data-whatsapp-link="soporte"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors"
+            class="inline-flex items-center gap-2 text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 transition-colors"
           >
             <span>Chatear por WhatsApp</span>
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -129,29 +90,57 @@ const config = await obtenerConfiguracionWhatsApp();
         </div>
       </div>
 
-      <!-- CANAL 4: ASISTENCIA REMOTA -->
-      <div class="bg-white dark:bg-slate-900/90 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+      <!-- CANAL 3: AYUDA EN LÍNEA -->
+      <div class="siapp-studio-card rounded-2xl p-6 flex flex-col justify-between group">
         <div class="space-y-4">
-          <div class="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-2xl group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300 shadow-xs">
-            <i class="fa-light fa-laptop-arrow-down"></i>
+          <div class="w-13 h-13 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-100 dark:border-sky-800/60 flex items-center justify-center text-sky-600 dark:text-sky-400 text-2xl group-hover:bg-[#1D63D6] group-hover:text-white transition-colors duration-300">
+            <i class="fa-light fa-book-open-cover"></i>
           </div>
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">
-              En tu Pantalla
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 block mb-1">
+              Mesa de Ayuda
             </span>
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-              Asistencia Remota
+            <h3 class="text-xl font-extrabold text-[#001F48] dark:text-white font-heading">
+              Ayuda en línea
             </h3>
           </div>
-          <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
-            Nos conectamos de forma segura mediante AnyDesk o TeamViewer para
-            diagnosticar, configurar parámetros y solucionar incidencias
-            directamente contigo.
+          <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Plataforma digital con manuales, tutoriales en video y guías paso a paso accesibles las 24 horas para todo tu personal.
           </p>
         </div>
 
         <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+          <a
+            href="/contacto"
+            class="inline-flex items-center gap-2 text-xs font-extrabold text-[#1D63D6] dark:text-sky-400 hover:text-[#FF7300] transition-colors"
+          >
+            <span>Centro de Ayuda</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- CANAL 4: ASISTENCIA REMOTA -->
+      <div class="siapp-studio-card rounded-2xl p-6 flex flex-col justify-between group">
+        <div class="space-y-4">
+          <div class="w-13 h-13 rounded-2xl bg-orange-50 dark:bg-orange-950/60 border border-orange-100 dark:border-orange-800/60 flex items-center justify-center text-[#FF7300] text-2xl group-hover:bg-[#FF7300] group-hover:text-white transition-colors duration-300">
+            <i class="fa-light fa-laptop-arrow-down"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF7300] block mb-1">
+              En tu Pantalla
+            </span>
+            <h3 class="text-xl font-extrabold text-[#001F48] dark:text-white font-heading">
+              Asistencia Remota
+            </h3>
+          </div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Nos conectamos de forma segura mediante AnyDesk o TeamViewer para diagnosticar, configurar parámetros y resolver incidencias contigo.
+          </p>
+        </div>
+
+        <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#001F48] dark:text-slate-200">
             <i class="fa-solid fa-shield-check text-emerald-500"></i>
             <span>Conexión 100% Segura</span>
           </span>
@@ -159,30 +148,43 @@ const config = await obtenerConfiguracionWhatsApp();
       </div>
     </div>
 
-    <!-- BANNER INFORMATIVO INFERIOR: COMPROMISO DE ATENCIÓN -->
-    <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-slate-900 dark:bg-slate-900/90 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800 dark:border-slate-700/80">
-      <div class="flex items-center gap-4 text-left">
-        <div class="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-2xl shrink-0">
+    <!-- BANNER OSCURO DE COMPROMISO (Estilo /brochure Pág. 7) -->
+    <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#041533] via-[#001F48] to-[#0B3578] text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 border border-blue-800/40 relative overflow-hidden">
+      <div class="pointer-events-none absolute -right-20 -bottom-20 w-64 h-64 rounded-full bg-[#FF7300]/20 blur-3xl"></div>
+      <div class="relative z-10 flex items-center gap-4 text-left">
+        <div class="w-13 h-13 rounded-2xl bg-[#FF7300]/20 border border-[#FF9238]/40 text-[#FF9238] flex items-center justify-center text-2xl shrink-0">
           <i class="fa-solid fa-clock-rotate-left"></i>
         </div>
         <div>
-          <h4 class="text-base sm:text-lg font-bold text-white">
-            Tiempos de respuesta récord
+          <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF9238]">Compromiso de Atención</span>
+          <h4 class="text-lg sm:text-xl font-extrabold text-white font-heading">
+            Tiempos de respuesta récord para tu institución
           </h4>
-          <p class="text-slate-400 text-xs sm:text-sm">
-            Atendemos incidencias prioritarias con tiempos de primera respuesta
-            menores a 15 minutos.
+          <p class="text-slate-300 text-xs sm:text-sm">
+            Atendemos incidencias prioritarias con tiempos de primera respuesta menores a 15 minutos en periodos críticos de matrícula.
           </p>
         </div>
       </div>
 
-      <a
-        href="/contacto"
-        class="shrink-0 px-6 py-3 rounded-xl bg-white text-slate-900 hover:bg-blue-50 text-xs sm:text-sm font-bold shadow-md transition-all flex items-center gap-2"
-      >
-        <i class="fa-light fa-envelope text-blue-600"></i>
-        <span>Solicitar Asistencia</span>
-      </a>
+      <div class="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href={config.urlWhatsAppSoporte}
+          data-whatsapp-link="soporte"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3 rounded-full bg-gradient-to-r from-[#FF7300] to-[#F95716] hover:from-[#E66200] hover:to-[#E0490D] text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/30 transition-all inline-flex items-center gap-2"
+        >
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Hablar con Soporte</span>
+        </a>
+        <a
+          href="/contacto"
+          class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold transition-all inline-flex items-center gap-2"
+        >
+          <i class="fa-light fa-envelope"></i>
+          <span>Solicitar Asistencia</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>

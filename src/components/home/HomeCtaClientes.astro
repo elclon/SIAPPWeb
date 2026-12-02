@@ -1,64 +1,101 @@
 ---
+import { obtenerConfiguracionWhatsApp } from '../../services/configuracionService';
+
+const config = await obtenerConfiguracionWhatsApp();
 ---
 
-<section class="py-16 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 dark:from-slate-950 dark:via-indigo-950 dark:to-slate-950 text-white relative overflow-hidden border-t border-b border-slate-800/60 transition-colors duration-200">
-  <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-  
-  <!-- Glows decorativos de fondo -->
-  <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+<section class="py-18 bg-white dark:bg-[#050E20] transition-colors duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-gradient-to-br from-[#031430] via-[#001F48] to-[#0B3578] text-white p-7 sm:p-11 lg:p-12 shadow-2xl relative overflow-hidden border border-blue-800/40">
+      <div class="pointer-events-none absolute -bottom-28 -right-24 w-80 h-80 rounded-full bg-[#FF7300]/22 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-6 right-8 w-28 h-24 siapp-dots-light opacity-35 hidden sm:block"></div>
 
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
-      
-      <div class="space-y-4 max-w-2xl text-center lg:text-left">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-xs font-semibold backdrop-blur-sm">
-          <i class="fa-light fa-building-columns text-blue-400"></i>
-          <span>Portal Exclusivo para Instituciones Clientes</span>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-blue-200 text-xs font-bold">
+            <i class="fa-light fa-building-columns text-[#FF9238]"></i>
+            <span>Portal Exclusivo para Instituciones Clientes</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight font-heading leading-tight">
+            ¿Tu institución ya utiliza SIAPP? Gestiona tu cuenta y recursos en un clic
+          </h2>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Ingresa con tu RUC o correo institucional para consultar tus comprobantes electrónicos (PDF/XML), reportar tus vouchers de pago y transferencias, y descargar manuales oficiales para licenciamiento MINEDU.
+          </p>
+
+          <!-- Píldoras de utilidades -->
+          <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-200">
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/8 border border-white/15">
+              <i class="fa-light fa-file-invoice-dollar text-emerald-400"></i>
+              <span>Facturas y Recibos PDF / XML</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/8 border border-white/15">
+              <i class="fa-light fa-receipt text-[#FF9238]"></i>
+              <span>Reporte de Vouchers</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/8 border border-white/15">
+              <i class="fa-light fa-book-bookmark text-blue-300"></i>
+              <span>Manuales MINEDU</span>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a
+              href="/clientes"
+              class="px-7 py-3.5 rounded-full text-sm font-bold bg-gradient-to-r from-[#FF7300] to-[#F95716] hover:from-[#E66200] hover:to-[#E0490D] text-white shadow-xl shadow-orange-500/30 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2"
+            >
+              <i class="fa-light fa-arrow-right-to-bracket text-base"></i>
+              <span>Acceder al Portal de Cliente</span>
+            </a>
+            <a
+              href="/brochure"
+              class="px-6 py-3.5 rounded-full text-sm font-bold bg-white/10 hover:bg-white/20 border border-white/25 text-white transition-all inline-flex items-center gap-2"
+            >
+              <i class="fa-light fa-book-open-reader text-[#FF9238]"></i>
+              <span>Abrir Brochure Interactivo</span>
+            </a>
+          </div>
         </div>
 
-        <h2 class="text-3xl sm:text-4xl font-black tracking-tight font-heading leading-tight">
-          ¿Tu institución ya utiliza SIAPP? Gestiona tu cuenta y recursos
-        </h2>
+        <!-- Tarjeta QR + Contacto directo (Estilo /brochure Pág. 8) -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md p-5 space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="bg-white rounded-xl p-1.5 shrink-0 shadow-lg">
+                <img src="/images/sistema/qr-siapp.svg" alt="Código QR https://siapp.edu.pe" class="w-18 h-18 block" />
+              </div>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#FF9238]">Atención Comercial</div>
+                <div class="text-sm font-extrabold text-white font-heading mt-0.5">Todo el Perú</div>
+                <div class="text-xs text-slate-300">Arequipa / Lima, Perú</div>
+              </div>
+            </div>
 
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-          Ingresa con tu RUC o correo institucional para consultar tus comprobantes electrónicos (PDF/XML), reportar tus vouchers de pago y transferencias, y descargar manuales oficiales para licenciamiento MINEDU.
-        </p>
-
-        <!-- Píldoras de servicios y utilidades del portal -->
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1 text-xs text-slate-300">
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 backdrop-blur-xs">
-            <i class="fa-light fa-file-invoice-dollar text-emerald-400"></i>
-            <span>Facturas y Recibos PDF / XML</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 backdrop-blur-xs">
-            <i class="fa-light fa-receipt text-amber-400"></i>
-            <span>Reporte de Vouchers de Pago</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 backdrop-blur-xs">
-            <i class="fa-light fa-book-bookmark text-blue-400"></i>
-            <span>Manuales de Licenciamiento</span>
+            <div class="space-y-2 pt-3 border-t border-white/10 text-xs">
+              <a
+                href={config.urlWhatsAppVentas}
+                data-whatsapp-link="ventas"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-2.5 text-white hover:text-[#FF9238] font-bold transition-colors"
+              >
+                <i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center text-sm"></i>
+                <span data-whatsapp-text="numeroFormateado">{config.numeroFormateado}</span>
+              </a>
+              <a href="mailto:ventas@siapp.edu.pe" class="flex items-center gap-2.5 text-slate-200 hover:text-white transition-colors">
+                <i class="fa-light fa-envelope text-blue-300 w-4 text-center"></i>
+                <span>ventas@siapp.edu.pe</span>
+              </a>
+              <a href="mailto:soporte@siapp.edu.pe" class="flex items-center gap-2.5 text-slate-200 hover:text-white transition-colors">
+                <i class="fa-light fa-headset text-blue-300 w-4 text-center"></i>
+                <span>soporte@siapp.edu.pe</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-
-      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto shrink-0">
-        <a
-          href="/clientes"
-          class="px-8 py-4 rounded-xl text-sm font-bold bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 active:scale-[0.98] text-white shadow-xl shadow-blue-500/25 transition-all flex items-center justify-center gap-2 text-center"
-        >
-          <i class="fa-light fa-arrow-right-to-bracket text-base"></i>
-          <span>Acceder al Portal de Cliente</span>
-        </a>
-        <a
-          href="/contacto"
-          class="px-6 py-4 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 hover:text-white transition-all flex items-center justify-center gap-2 text-center"
-        >
-          <i class="fa-light fa-headset"></i>
-          <span>Mesa de Ayuda</span>
-        </a>
-      </div>
-
     </div>
   </div>
 </section>

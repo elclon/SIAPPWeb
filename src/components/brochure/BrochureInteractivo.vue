@@ -461,53 +461,39 @@ onUnmounted(() => {
           <div class="pointer-events-none absolute top-14 right-14 w-24 h-24 studio-dots opacity-55 hidden sm:block"></div>
           <div class="pointer-events-none absolute top-32 left-12 w-20 h-24 studio-dots opacity-50 hidden sm:block"></div>
 
-          <!-- Etiqueta Colgante Flotante "Alístate para el 2027" (inspirada en hang-tag con cordón) -->
+          <!-- Etiqueta Colgante Flotante "Alístate para el 2027" (Escritorio: colgando desde esquina superior derecha) -->
           <a
             :href="waConfig.urlWhatsAppVentas"
             target="_blank"
             rel="noopener noreferrer"
             title="Alístate para el 2027 — Solicitar información por WhatsApp"
-            class="promo-hang-tag group absolute top-0 right-3 sm:right-8 lg:right-16 z-30 flex flex-col items-center cursor-pointer no-underline"
+            class="promo-hang-tag hidden md:flex group absolute top-0 right-8 lg:right-16 z-30 flex-col items-center cursor-pointer no-underline"
           >
-            <!-- Cordón SVG realista colgando desde la barra superior -->
-            <svg viewBox="0 0 44 38" class="w-8 sm:w-10 h-6 sm:h-9 -mb-2.5 relative z-20 overflow-visible" fill="none">
-              <path
-                d="M 22 -4 C 13 6, 15 24, 21 34"
-                stroke="#001F48"
-                stroke-width="2.2"
-                stroke-linecap="round"
-              />
-              <path
-                d="M 22 -4 C 31 6, 29 24, 23 34"
-                stroke="#1D63D6"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
+            <svg viewBox="0 0 44 38" class="w-10 h-9 -mb-2.5 relative z-20 overflow-visible" fill="none">
+              <path d="M 22 -4 C 13 6, 15 24, 21 34" stroke="#001F48" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M 22 -4 C 31 6, 29 24, 23 34" stroke="#1D63D6" stroke-width="2" stroke-linecap="round" />
             </svg>
 
-            <!-- Cuerpo de la etiqueta -->
-            <div class="w-[96px] sm:w-[132px] lg:w-[144px] rounded-2xl overflow-hidden shadow-xl">
-              <div class="promo-hang-tag__body p-1.5 sm:p-2 pt-3 sm:pt-3.5 text-center text-white">
-                <!-- Ojal superior -->
-                <span class="block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-white ring-2 ring-[#001F48]/25 mx-auto mb-1 sm:mb-1.5 shadow-inner"></span>
+            <div class="w-[136px] lg:w-[146px] rounded-2xl overflow-hidden shadow-xl">
+              <div class="promo-hang-tag__body p-2 pt-3.5 text-center text-white">
+                <span class="block w-3 h-3 rounded-full bg-white ring-2 ring-[#001F48]/25 mx-auto mb-1.5 shadow-inner"></span>
 
-                <div class="promo-hang-tag__inner px-1.5 py-1.5 sm:px-2 sm:py-2">
-                  <div class="text-[7.5px] sm:text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-orange-50 leading-tight">
+                <div class="promo-hang-tag__inner px-2 py-2">
+                  <div class="text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-orange-50 leading-tight">
                     Alístate para el
                   </div>
-                  <div class="text-2xl sm:text-[34px] lg:text-[38px] font-extrabold leading-none tracking-tight brochure-heading mt-0.5 drop-shadow-xs">
+                  <div class="text-[36px] lg:text-[40px] font-extrabold leading-none tracking-tight brochure-heading mt-0.5 drop-shadow-xs">
                     2027
                   </div>
-                  <div class="h-px bg-white/55 my-1 sm:my-1.5 mx-1"></div>
-                  <div class="text-[7px] sm:text-[8.5px] font-bold uppercase tracking-wider text-white/95 leading-tight">
+                  <div class="h-px bg-white/55 my-1.5 mx-1"></div>
+                  <div class="text-[8.5px] font-bold uppercase tracking-wider text-white/95 leading-tight">
                     Digitaliza tu institución
                   </div>
                 </div>
               </div>
 
-              <!-- Talón inferior azul marino SIAPP -->
-              <div class="promo-hang-tag__stub px-2 py-1.5 sm:py-2 text-center text-white group-hover:bg-[#1D63D6] transition-colors">
-                <span class="text-[7.5px] sm:text-[9.5px] font-extrabold uppercase tracking-[0.1em] inline-flex items-center justify-center gap-1">
+              <div class="promo-hang-tag__stub px-2 py-2 text-center text-white group-hover:bg-[#1D63D6] transition-colors">
+                <span class="text-[9.5px] font-extrabold uppercase tracking-[0.1em] inline-flex items-center justify-center gap-1">
                   <span>Solicita Demo</span>
                   <i class="fa-light fa-arrow-right text-[8px]"></i>
                 </span>
@@ -516,10 +502,42 @@ onUnmounted(() => {
           </a>
 
           <div class="relative z-10 max-w-5xl mx-auto w-full my-auto flex flex-col items-center">
-            <!-- Logo Oficial SIAPP -->
-            <div class="inline-flex items-center gap-2.5 mb-2.5 self-start sm:self-center">
-              <img src="/images/sistema/isotipoazul.png" alt="Isotipo SIAPP" class="h-9 sm:h-11 w-auto object-contain" />
-              <img src="/images/sistema/letraslogo.png" alt="SIAPP - Digitalización Educativa" class="h-8 sm:h-10 w-auto object-contain" />
+            <!-- Cabecera móvil: Logo SIAPP a la izquierda + Etiqueta colgante 2027 a la derecha sin tapar texto -->
+            <div class="w-full flex md:hidden items-center justify-between gap-3 mb-2 -mt-2">
+              <div class="inline-flex items-center gap-2">
+                <img src="/images/sistema/isotipoazul.png" alt="Isotipo SIAPP" class="h-9 w-auto object-contain" />
+                <img src="/images/sistema/letraslogo.png" alt="SIAPP - Digitalización Educativa" class="h-8 w-auto object-contain" />
+              </div>
+
+              <a
+                :href="waConfig.urlWhatsAppVentas"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="promo-hang-tag flex flex-col items-center shrink-0 no-underline"
+              >
+                <svg viewBox="0 0 44 26" class="w-7 h-4 -mb-1.5 relative z-20 overflow-visible" fill="none">
+                  <path d="M 22 -2 C 14 5, 16 17, 21 24" stroke="#001F48" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M 22 -2 C 30 5, 28 17, 23 24" stroke="#1D63D6" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <div class="w-[104px] rounded-xl overflow-hidden shadow-lg">
+                  <div class="promo-hang-tag__body p-1.5 pt-2.5 text-center text-white">
+                    <span class="block w-2 h-2 rounded-full bg-white ring-1 ring-[#001F48]/25 mx-auto mb-1"></span>
+                    <div class="promo-hang-tag__inner px-1.5 py-1">
+                      <div class="text-[7px] font-extrabold uppercase tracking-[0.1em] text-orange-50 leading-none">Alístate para el</div>
+                      <div class="text-[24px] font-extrabold leading-none brochure-heading mt-0.5">2027</div>
+                    </div>
+                  </div>
+                  <div class="promo-hang-tag__stub px-1.5 py-1 text-center text-white">
+                    <span class="text-[7px] font-extrabold uppercase tracking-[0.08em]">Solicita Demo →</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Logo Oficial SIAPP centrado en escritorio -->
+            <div class="hidden md:inline-flex items-center gap-2.5 mb-2.5">
+              <img src="/images/sistema/isotipoazul.png" alt="Isotipo SIAPP" class="h-11 w-auto object-contain" />
+              <img src="/images/sistema/letraslogo.png" alt="SIAPP - Digitalización Educativa" class="h-10 w-auto object-contain" />
             </div>
 
             <h1 class="text-center text-2xl sm:text-4xl lg:text-[44px] font-extrabold text-[#001F48] leading-[1.06] max-w-3xl">

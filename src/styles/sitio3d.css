@@ -1,0 +1,775 @@
+/* ==========================================================================
+   SIAPPWeb — Sitio Web Interactivo 3D a Pantalla Completa (Sin Scroll Vertical)
+   Basado en la estética y paleta exacta de /brochure:
+   Navy #001F48 · UI Navy #013267 · Blue #1D63D6 · Orange #FF7300 · Pearl #F5F8FD
+   ========================================================================== */
+
+:root {
+  --siapp-navy-deep: #041533;
+  --siapp-navy: #001F48;
+  --siapp-navy-ui: #013267;
+  --siapp-blue: #1D63D6;
+  --siapp-blue-bright: #2563EB;
+  --siapp-orange: #FF7300;
+  --siapp-orange-hover: #E66200;
+  --siapp-emerald: #059669;
+  --siapp-pearl: #F5F8FD;
+}
+
+html,
+body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: pan-x;
+  background: #F4F8FE;
+}
+
+.siapp-3d-app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 12% 6%, #E6F0FF 0%, #F5F9FE 38%, #FFFFFF 70%, #ECF3FC 100%);
+  color: #0F172A;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.siapp-3d-app h1,
+.siapp-3d-app h2,
+.siapp-3d-app h3,
+.siapp-3d-app h4,
+.siapp-heading {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   ESCENARIO 3D PRINCIPAL (PERSPECTIVA + GIRO DE HOJA / ESCENA 3D)
+   ========================================================================== */
+.stage-3d {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  perspective: 2400px;
+  perspective-origin: 50% 48%;
+  overflow: hidden;
+}
+
+.scene-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  scrollbar-width: none;
+}
+
+.scene-3d::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Sombras laterales sutiles tipo escenario/libro 3D */
+.stage-spine-left {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 16px;
+  background: linear-gradient(90deg, rgba(0, 31, 72, 0.08) 0%, rgba(0, 31, 72, 0.02) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 30;
+}
+
+.stage-spine-right {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  background: linear-gradient(270deg, rgba(0, 31, 72, 0.08) 0%, rgba(0, 31, 72, 0.02) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Transición 3D Avanzar Escena (rotación en Y + profundidad Z) */
+.scene-next-enter-active,
+.scene-next-leave-active,
+.scene-prev-enter-active,
+.scene-prev-leave-active {
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.54s ease;
+  will-change: transform, opacity;
+}
+
+.scene-next-enter-active {
+  transform-origin: left center;
+  z-index: 20;
+}
+
+.scene-next-leave-active {
+  transform-origin: left center;
+  z-index: 10;
+}
+
+.scene-next-enter-from {
+  transform: translateX(68%) translateZ(-120px) rotateY(-22deg) scale(0.94);
+  opacity: 0;
+}
+
+.scene-next-enter-to {
+  transform: translateX(0) translateZ(0) rotateY(0deg) scale(1);
+  opacity: 1;
+}
+
+.scene-next-leave-from {
+  transform: translateX(0) translateZ(0) rotateY(0deg) scale(1);
+  opacity: 1;
+}
+
+.scene-next-leave-to {
+  transform: translateX(-32%) translateZ(-140px) rotateY(24deg) scale(0.92);
+  opacity: 0;
+  filter: brightness(0.93);
+}
+
+/* Transición 3D Retroceder Escena */
+.scene-prev-enter-active {
+  transform-origin: right center;
+  z-index: 20;
+}
+
+.scene-prev-leave-active {
+  transform-origin: right center;
+  z-index: 10;
+}
+
+.scene-prev-enter-from {
+  transform: translateX(-68%) translateZ(-120px) rotateY(22deg) scale(0.94);
+  opacity: 0;
+}
+
+.scene-prev-enter-to {
+  transform: translateX(0) translateZ(0) rotateY(0deg) scale(1);
+  opacity: 1;
+}
+
+.scene-prev-leave-from {
+  transform: translateX(0) translateZ(0) rotateY(0deg) scale(1);
+  opacity: 1;
+}
+
+.scene-prev-leave-to {
+  transform: translateX(32%) translateZ(-140px) rotateY(-24deg) scale(0.92);
+  opacity: 0;
+  filter: brightness(0.93);
+}
+
+/* ==========================================================================
+   ELEMENTOS 3D DE ESTUDIO (PALETA EXACTA /brochure)
+   ========================================================================== */
+.studio-dots {
+  background-image: radial-gradient(rgba(29, 99, 214, 0.22) 1.35px, transparent 1.35px);
+  background-size: 14px 14px;
+}
+
+.studio-dots-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.3px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+
+/* Tarjeta 3D elevada con bisel sutil y profundidad real */
+.card-3d {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.96) 100%);
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  box-shadow:
+    0 14px 32px -16px rgba(0, 31, 72, 0.16),
+    0 4px 12px -4px rgba(0, 31, 72, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transform-style: preserve-3d;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.card-3d:hover {
+  transform: translateY(-4px) translateZ(8px);
+  border-color: rgba(29, 99, 214, 0.42);
+  box-shadow:
+    0 24px 46px -18px rgba(0, 31, 72, 0.24),
+    0 8px 18px -6px rgba(37, 99, 235, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Contenedor con inclinación 3D reactiva al puntero */
+.tilt-3d-stage {
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Esferas 3D flotantes decorativas (inspiración moderna 3D) */
+.orb-3d-blue {
+  background: radial-gradient(circle at 30% 28%, #60A5FA 0%, #1D63D6 52%, #001F48 100%);
+  box-shadow:
+    0 18px 34px -10px rgba(29, 99, 214, 0.45),
+    inset -6px -8px 14px rgba(0, 31, 72, 0.45),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.45);
+}
+
+.orb-3d-orange {
+  background: radial-gradient(circle at 32% 26%, #FFB067 0%, #FF7300 54%, #C2410C 100%);
+  box-shadow:
+    0 16px 30px -10px rgba(255, 115, 0, 0.45),
+    inset -5px -7px 12px rgba(154, 52, 18, 0.45),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Tarjetas Colgantes 3D (NextGen Graphics) */
+.hanging-rail-3d {
+  position: relative;
+}
+
+.hanging-rail-3d::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 4%;
+  right: 4%;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(29, 99, 214, 0.2) 0%, #1D63D6 18%, #001F48 50%, #1D63D6 82%, rgba(29, 99, 214, 0.2) 100%);
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0, 31, 72, 0.18);
+  z-index: 1;
+}
+
+.hanging-ring-3d {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 3px solid #1D63D6;
+  background: linear-gradient(145deg, #FFFFFF, #E2E8F0);
+  box-shadow: 0 5px 12px rgba(0, 31, 72, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  margin: 0 auto -11px auto;
+  position: relative;
+  z-index: 3;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.hanging-wrap-3d {
+  perspective: 900px;
+}
+
+.hanging-wrap-3d:hover .hanging-ring-3d {
+  transform: scale(1.16);
+  border-color: #FF7300;
+}
+
+.hanging-card-3d {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 18px;
+  box-shadow:
+    0 20px 38px -18px rgba(0, 31, 72, 0.2),
+    0 5px 14px -6px rgba(0, 31, 72, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform-origin: top center;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.hanging-wrap-3d:hover .hanging-card-3d {
+  transform: translateY(-6px) rotateX(4deg);
+  border-color: rgba(29, 99, 214, 0.48);
+  box-shadow:
+    0 30px 52px -18px rgba(0, 31, 72, 0.28),
+    0 10px 22px -8px rgba(37, 99, 235, 0.16);
+}
+
+/* Nodos Orbitales 3D (SmoothAi) */
+.orbital-node-3d {
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbital-node-3d:hover {
+  transform: translateY(-6px) scale(1.06);
+}
+
+.orbital-circle-3d {
+  background: linear-gradient(145deg, #FFFFFF 0%, #EEF4FD 100%);
+  border: 1.5px solid rgba(29, 99, 214, 0.22);
+  box-shadow:
+    0 14px 28px -10px rgba(0, 31, 72, 0.22),
+    0 0 0 5px rgba(255, 255, 255, 0.72),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbital-node-3d:hover .orbital-circle-3d {
+  background: linear-gradient(145deg, #2563EB 0%, #001F48 100%);
+  border-color: #1D63D6;
+  color: #FFFFFF;
+  box-shadow:
+    0 20px 36px -10px rgba(29, 99, 214, 0.48),
+    0 0 0 7px rgba(37, 99, 235, 0.16);
+}
+
+.orbital-node-3d:hover .orbital-circle-3d i {
+  color: #FFFFFF !important;
+}
+
+.orbital-node-3d--featured .orbital-circle-3d {
+  background: linear-gradient(145deg, #2563EB 0%, #001F48 100%);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 18px 34px -8px rgba(29, 99, 214, 0.46),
+    0 0 0 6px rgba(37, 99, 235, 0.15);
+}
+
+/* Mockup Laptop 3D realista */
+.laptop-3d-lid {
+  background: linear-gradient(145deg, #1E293B 0%, #0B1220 100%);
+  border-radius: 16px 16px 4px 4px;
+  padding: 7px 7px 6px 7px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 31, 72, 0.38),
+    0 12px 24px -10px rgba(0, 31, 72, 0.18);
+}
+
+.laptop-3d-base {
+  height: 11px;
+  margin: 0 -13px;
+  background: linear-gradient(180deg, #CBD5E1 0%, #94A3B8 48%, #475569 100%);
+  border-radius: 2px 2px 12px 12px;
+  position: relative;
+  box-shadow: 0 14px 28px -8px rgba(0, 31, 72, 0.32);
+}
+
+.laptop-3d-base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3.5px;
+  background: #64748B;
+  border-radius: 0 0 4px 4px;
+}
+
+/* Flechas laterales flotantes */
+.stage-arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  color: #001F48;
+  box-shadow: 0 12px 28px -8px rgba(0, 31, 72, 0.24);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage-arrow-btn:hover:not(:disabled) {
+  background: #001F48;
+  color: #FFFFFF;
+  border-color: #001F48;
+  transform: scale(1.1);
+}
+
+.stage-arrow-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* Destello Spotlight al saltar a un bloque */
+@keyframes sceneSpotlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 115, 0, 0.55), 0 18px 36px -14px rgba(0, 31, 72, 0.18);
+    border-color: #FF7300;
+  }
+  45% {
+    box-shadow: 0 0 0 12px rgba(255, 115, 0, 0), 0 24px 46px -12px rgba(37, 99, 235, 0.28);
+    border-color: #2563EB;
+  }
+  100% {
+    box-shadow: 0 14px 32px -16px rgba(0, 31, 72, 0.16);
+  }
+}
+
+.is-spotlight {
+  animation: sceneSpotlight 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Etiqueta colgante promocional 2027 */
+@keyframes hangTagSwing3D {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+.promo-hang-3d {
+  transform-origin: top center;
+  animation: hangTagSwing3D 5.2s ease-in-out infinite;
+  filter: drop-shadow(0 18px 24px rgba(0, 31, 72, 0.22));
+  transition: filter 0.3s ease;
+}
+
+.promo-hang-3d:hover {
+  animation-play-state: paused;
+  filter: drop-shadow(0 24px 32px rgba(255, 115, 0, 0.35));
+}
+
+.promo-hang-3d__body {
+  background: linear-gradient(155deg, #FF7D0A 0%, #FF6500 58%, #E85200 100%);
+  position: relative;
+}
+
+.promo-hang-3d__inner {
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 10px;
+}
+
+.promo-hang-3d__stub {
+  background: linear-gradient(135deg, #001F48 0%, #0A3370 100%);
+  border-top: 2px dashed rgba(255, 255, 255, 0.55);
+}
+
+/* Animaciones internas suaves */
+@keyframes float3D {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-3d {
+  animation: float3D 5s ease-in-out infinite;
+}
+
+@keyframes arcPulse {
+  to { stroke-dashoffset: -28; }
+}
+
+.arc-animated {
+  stroke-dasharray: 6 7;
+  animation: arcPulse 2s linear infinite;
+}
+
+.panel-morph-3d-enter-active,
+.panel-morph-3d-leave-active {
+  transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel-morph-3d-enter-from {
+  opacity: 0;
+  transform: translateX(14px) scale(0.985);
+}
+
+.panel-morph-3d-leave-to {
+  opacity: 0;
+  transform: translateX(-10px) scale(0.985);
+}
+
+.lightbox-3d-enter-active,
+.lightbox-3d-leave-active {
+  transition: opacity 0.24s ease;
+}
+
+.lightbox-3d-enter-from,
+.lightbox-3d-leave-to {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   COREOGRAFÍA DE ENSAMBLADO 3D AL INGRESAR A CADA ESCENA
+   (Usa fill-mode: backwards para no bloquear los :hover interactivos)
+   ========================================================================== */
+@keyframes assembleDropIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.97);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes assembleRise3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translateY(30px) rotateX(11deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes assembleSlideLeft {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translateX(-38px) rotateY(10deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes assembleSlideRight {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translateX(38px) rotateY(-10deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes assembleOrbitalPop {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.68);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes assembleLaptop3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translateY(42px) rotateX(16deg) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes assembleHangDrop {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translateY(-26px) rotateX(-26deg) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(900px) translateY(4px) rotateX(5deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes assembleRailExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes assembleCoreZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) rotateY(-14deg);
+    filter: blur(3px);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.03) rotateY(2deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes assembleFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 1. Encabezados principales de cada escena caen con nitidez cinematográfica */
+.scene-3d h1,
+.scene-3d h2 {
+  animation: assembleDropIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.14s backwards;
+}
+
+.scene-3d > div > div:first-child > span,
+.scene-3d > div > div:first-child > p {
+  animation: assembleDropIn 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.22s backwards;
+}
+
+/* 2. Nodos Orbitales 3D se arman en cascada sobre el arco */
+.scene-3d .orbital-node-3d {
+  animation: assembleOrbitalPop 0.62s cubic-bezier(0.34, 1.35, 0.64, 1) backwards;
+}
+.scene-3d .orbital-node-3d:nth-child(1) { animation-delay: 0.20s; }
+.scene-3d .orbital-node-3d:nth-child(2) { animation-delay: 0.28s; }
+.scene-3d .orbital-node-3d:nth-child(3) { animation-delay: 0.36s; }
+.scene-3d .orbital-node-3d:nth-child(4) { animation-delay: 0.44s; }
+.scene-3d .orbital-node-3d:nth-child(5) { animation-delay: 0.52s; }
+
+/* 3. Laptops 3D se elevan con perspectiva */
+.scene-3d .laptop-3d-lid,
+.scene-3d .laptop-3d-base {
+  animation: assembleLaptop3D 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.28s backwards;
+}
+
+/* 4. Riel azul se despliega y las 4 tarjetas colgantes 3D caen con balanceo */
+.scene-3d .hanging-rail-3d::before {
+  transform-origin: center;
+  animation: assembleRailExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.18s backwards;
+}
+
+.scene-3d .hanging-wrap-3d {
+  animation: assembleHangDrop 0.72s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.scene-3d .hanging-wrap-3d:nth-child(1) { animation-delay: 0.26s; }
+.scene-3d .hanging-wrap-3d:nth-child(2) { animation-delay: 0.35s; }
+.scene-3d .hanging-wrap-3d:nth-child(3) { animation-delay: 0.44s; }
+.scene-3d .hanging-wrap-3d:nth-child(4) { animation-delay: 0.53s; }
+
+/* 5. Tarjetas 3D en grillas se ensamblan escalonadamente */
+.scene-3d .card-3d {
+  animation: assembleRise3D 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.26s backwards;
+}
+.scene-3d .grid > .card-3d:nth-child(1) { animation-delay: 0.22s; }
+.scene-3d .grid > .card-3d:nth-child(2) { animation-delay: 0.30s; }
+.scene-3d .grid > .card-3d:nth-child(3) { animation-delay: 0.38s; }
+.scene-3d .grid > .card-3d:nth-child(4) { animation-delay: 0.46s; }
+.scene-3d .grid > .card-3d:nth-child(5) { animation-delay: 0.54s; }
+.scene-3d .grid > .card-3d:nth-child(6) { animation-delay: 0.62s; }
+
+/* 6. Clases explícitas de dirección para piezas específicas (Circuito, Radial, Dispositivos, Banners) */
+.assemble-left {
+  animation: assembleSlideLeft 0.66s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.assemble-right {
+  animation: assembleSlideRight 0.66s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.assemble-core {
+  animation: assembleCoreZoom 0.74s cubic-bezier(0.22, 1, 0.36, 1) 0.22s backwards;
+}
+.assemble-up {
+  animation: assembleFadeUp 0.64s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.assemble-delay-1 { animation-delay: 0.16s !important; }
+.assemble-delay-2 { animation-delay: 0.25s !important; }
+.assemble-delay-3 { animation-delay: 0.34s !important; }
+.assemble-delay-4 { animation-delay: 0.43s !important; }
+.assemble-delay-5 { animation-delay: 0.52s !important; }
+.assemble-delay-6 { animation-delay: 0.61s !important; }
+
+/* 7. Stagger automático en botones de columnas izquierda/derecha */
+.assemble-stagger-left > * {
+  animation: assembleSlideLeft 0.62s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.assemble-stagger-left > *:nth-child(1) { animation-delay: 0.20s; }
+.assemble-stagger-left > *:nth-child(2) { animation-delay: 0.30s; }
+.assemble-stagger-left > *:nth-child(3) { animation-delay: 0.40s; }
+
+.assemble-stagger-right > * {
+  animation: assembleSlideRight 0.62s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.assemble-stagger-right > *:nth-child(1) { animation-delay: 0.20s; }
+.assemble-stagger-right > *:nth-child(2) { animation-delay: 0.30s; }
+.assemble-stagger-right > *:nth-child(3) { animation-delay: 0.40s; }
+
+/* 8. Stagger en píldoras de etapas del ciclo educativo */
+.assemble-stages > * {
+  animation: assembleOrbitalPop 0.54s cubic-bezier(0.34, 1.25, 0.64, 1) backwards;
+}
+.assemble-stages > *:nth-child(1) { animation-delay: 0.18s; }
+.assemble-stages > *:nth-child(2) { animation-delay: 0.25s; }
+.assemble-stages > *:nth-child(3) { animation-delay: 0.32s; }
+.assemble-stages > *:nth-child(4) { animation-delay: 0.39s; }
+.assemble-stages > *:nth-child(5) { animation-delay: 0.46s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-next-enter-active,
+  .scene-next-leave-active,
+  .scene-prev-enter-active,
+  .scene-prev-leave-active {
+    transition-duration: 0.15s;
+  }
+  .animate-float-3d,
+  .promo-hang-3d,
+  .arc-animated,
+  .scene-3d h1,
+  .scene-3d h2,
+  .scene-3d .orbital-node-3d,
+  .scene-3d .laptop-3d-lid,
+  .scene-3d .laptop-3d-base,
+  .scene-3d .hanging-rail-3d::before,
+  .scene-3d .hanging-wrap-3d,
+  .scene-3d .card-3d,
+  .assemble-left,
+  .assemble-right,
+  .assemble-core,
+  .assemble-up,
+  .assemble-stagger-left > *,
+  .assemble-stagger-right > *,
+  .assemble-stages > * {
+    animation: none !important;
+  }
+}

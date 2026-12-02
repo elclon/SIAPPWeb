@@ -1,16 +1,47 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import HomeHero from '../components/home/HomeHero.astro';
-import HomeCaracteristicas from '../components/home/HomeCaracteristicas.astro';
-import HomeModulos from '../components/home/HomeModulos.astro';
-import HomeSoporte from '../components/home/HomeSoporte.astro';
-import HomeCtaClientes from '../components/home/HomeCtaClientes.astro';
+import '../styles/global.css';
+import '../styles/sitio3d.css';
+import SitioWeb3D from '../components/web3d/SitioWeb3D.vue';
+
+const pageTitle = 'SIAPP | Sistema Integral Académico y Plataforma Pedagógica';
+const pageDescription =
+  'Software de gestión académica 100% web con Aula Virtual propia, notas por programa, cobranzas en línea con tarjeta o Yape y facturación electrónica SUNAT. powered by XERTIC.';
+const ogUrl = 'https://siapp.edu.pe';
+const ogImage = 'https://siapp.edu.pe/images/sistema/og-brochure-siapp.png';
 ---
 
-<Layout title="SIAPP | Sistema Integral Académico y Plataforma Pedagógica">
-  <HomeHero />
-  <HomeModulos />
-  <HomeCaracteristicas />
-  <HomeSoporte />
-  <HomeCtaClientes />
-</Layout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F8FD" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SIAPP · XERTIC" />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_PE" />
+
+    <!-- Google Fonts oficiales SIAPP: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Pro Local -->
+    <link rel="stylesheet" href="/fontawesome/css/all.min.css" />
+  </head>
+  <body class="bg-[#F5F8FD] text-slate-900 antialiased m-0 p-0">
+    <SitioWeb3D client:load />
+  </body>
+</html>

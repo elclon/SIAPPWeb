@@ -13,14 +13,14 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-50 w-full bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200">
+<header class="sticky top-0 z-50 w-full bg-white/88 dark:bg-[#050D1E]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20">
+    <div class="flex items-center justify-between h-18 sm:h-20">
       <!-- Logo SIAPP -->
       <Logo />
 
       <!-- Menú de Navegación Desktop -->
-      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+      <nav class="hidden md:flex items-center gap-1 lg:gap-1.5">
         {navLinks.map((link) => {
           const isActive =
             currentPath === link.href ||
@@ -28,10 +28,10 @@ const navLinks = [
           return (
             <a
               href={link.href}
-              class={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-150 ${
+              class={`px-3.5 py-2 rounded-full text-sm font-semibold transition-all duration-150 ${
                 isActive
-                  ? 'text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/50 font-semibold'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-900/70'
+                  ? 'text-white bg-[#001F48] dark:bg-[#1D63D6] shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-[#001F48] dark:hover:text-white hover:bg-blue-50/80 dark:hover:bg-slate-800/80'
               }`}
             >
               {link.name}
@@ -41,30 +41,56 @@ const navLinks = [
       </nav>
 
       <!-- Botones de Acción (Derecha) -->
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-2.5">
         <!-- Switch de Modo Claro / Oscuro -->
         <ThemeToggle />
+
+        <!-- Brochure Interactivo -->
+        <a
+          href="/brochure"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs lg:text-sm font-bold border border-blue-200 dark:border-blue-800/70 bg-blue-50/80 dark:bg-blue-950/50 text-[#1D63D6] dark:text-blue-300 hover:bg-[#1D63D6] hover:text-white hover:border-[#1D63D6] transition-all duration-200"
+          title="Abrir Brochure Interactivo a pantalla completa"
+        >
+          <i class="fa-light fa-book-open-reader text-sm"></i>
+          <span>Brochure</span>
+        </a>
 
         <!-- Portal de Clientes / Pago -->
         <a
           href="/clientes"
-          class={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium border transition-all duration-150 ${
+          class={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs lg:text-sm font-bold border transition-all duration-150 ${
             currentPath.startsWith('/clientes')
-              ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-300 dark:border-amber-500/40 font-semibold'
-              : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-amber-400 dark:hover:border-amber-500/50 hover:bg-amber-50/50 dark:hover:bg-amber-950/30 hover:text-amber-700 dark:hover:text-amber-400'
+              ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-400/60'
+              : 'border-slate-200 dark:border-slate-700 text-[#001F48] dark:text-slate-200 hover:border-amber-400 dark:hover:border-amber-500/50 hover:bg-amber-50/70 dark:hover:bg-amber-950/30 hover:text-amber-700 dark:hover:text-amber-300'
           }`}
         >
-          <i class="fa-light fa-wallet text-amber-600 dark:text-amber-400"></i>
+          <i class="fa-light fa-wallet text-[#FF7300]"></i>
           <span>Portal Clientes</span>
+        </a>
+
+        <!-- CTA Solicitar Demo -->
+        <a
+          href="/contacto"
+          class="hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-[#FF7300] to-[#F95716] hover:from-[#E66200] hover:to-[#E0490D] text-white shadow-md shadow-orange-500/25 hover:-translate-y-0.5 transition-all"
+        >
+          <span>Solicitar Demo</span>
+          <i class="fa-light fa-arrow-right text-[11px]"></i>
         </a>
       </div>
 
       <!-- Botón Menú Hamburguesa y Toggle Móvil -->
-      <div class="flex md:hidden items-center gap-2">
+      <div class="flex md:hidden items-center gap-1.5">
         <ThemeToggle />
         <a
+          href="/brochure"
+          class="p-2 text-[#1D63D6] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-lg text-sm"
+          title="Brochure Interactivo"
+        >
+          <i class="fa-light fa-book-open-reader text-lg"></i>
+        </a>
+        <a
           href="/clientes"
-          class="p-2 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-lg text-sm"
+          class="p-2 text-[#FF7300] hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-lg text-sm"
           title="Portal Clientes"
         >
           <i class="fa-light fa-wallet text-lg"></i>
@@ -85,7 +111,7 @@ const navLinks = [
   <!-- Menú Móvil Desplegable -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-6 space-y-2 animate-fadeIn"
+    class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#050D1E] px-4 pt-2 pb-6 space-y-2 animate-fadeIn"
   >
     {navLinks.map((link) => {
       const isActive =
@@ -94,9 +120,9 @@ const navLinks = [
       return (
         <a
           href={link.href}
-          class={`block px-3 py-2.5 rounded-lg text-base font-medium ${
+          class={`block px-3.5 py-2.5 rounded-xl text-base font-semibold ${
             isActive
-              ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 font-semibold'
+              ? 'text-white bg-[#001F48] dark:bg-[#1D63D6]'
               : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900'
           }`}
         >
@@ -106,6 +132,13 @@ const navLinks = [
     })}
     <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2.5">
       <a
+        href="/brochure"
+        class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 text-[#1D63D6] dark:text-blue-300 font-bold bg-blue-50/70 dark:bg-blue-950/40"
+      >
+        <i class="fa-light fa-book-open-reader"></i>
+        <span>Abrir Brochure Interactivo</span>
+      </a>
+      <a
         href="/clientes"
         class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-400 font-semibold bg-amber-50/50 dark:bg-amber-950/30"
       >
@@ -113,12 +146,10 @@ const navLinks = [
         <span>Portal de Clientes / Pagos</span>
       </a>
       <a
-        href="https://itep.siapp.edu.pe"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-md"
+        href="/contacto"
+        class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#FF7300] to-[#F95716] text-white font-bold shadow-md"
       >
-        <span>Ingresar al Sistema</span>
+        <span>Solicitar Demostración</span>
         <i class="fa-light fa-arrow-right text-xs"></i>
       </a>
     </div>

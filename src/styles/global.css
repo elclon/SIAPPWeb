@@ -192,4 +192,287 @@ dx-license-trigger,
 /* Tipografía de Encabezados */
 .font-heading {
   font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   SIAPP Studio Design System (Unificado con /brochure + Modo Claro/Oscuro)
+   Paleta: Navy #001F48 · Blue #1D63D6 · Orange #FF7300 · Emerald #059669
+   ========================================================================== */
+:root {
+  --siapp-navy-deep: #041533;
+  --siapp-navy: #001F48;
+  --siapp-navy-ui: #013267;
+  --siapp-blue: #1D63D6;
+  --siapp-blue-bright: #2563EB;
+  --siapp-orange: #FF7300;
+  --siapp-orange-hover: #E66200;
+  --siapp-emerald: #059669;
+  --siapp-pearl: #F5F8FD;
+}
+
+.siapp-studio-bg {
+  background: radial-gradient(circle at 12% 6%, #E8F1FF 0%, #F6F9FE 36%, #FFFFFF 72%, #EEF4FC 100%);
+}
+
+.dark .siapp-studio-bg {
+  background: radial-gradient(circle at 12% 6%, rgba(29, 99, 214, 0.16) 0%, #061024 42%, #040B1A 78%, #07132A 100%);
+}
+
+.siapp-dots {
+  background-image: radial-gradient(rgba(29, 99, 214, 0.24) 1.4px, transparent 1.4px);
+  background-size: 14px 14px;
+}
+
+.dark .siapp-dots {
+  background-image: radial-gradient(rgba(96, 165, 250, 0.22) 1.4px, transparent 1.4px);
+}
+
+.siapp-dots-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.3px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+
+.siapp-studio-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  box-shadow:
+    0 14px 32px -16px rgba(0, 31, 72, 0.14),
+    0 3px 10px -4px rgba(0, 31, 72, 0.05);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.dark .siapp-studio-card {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(51, 65, 85, 0.85);
+  box-shadow:
+    0 16px 34px -16px rgba(0, 0, 0, 0.55),
+    0 2px 10px -4px rgba(29, 99, 214, 0.12);
+}
+
+.siapp-studio-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.42);
+  box-shadow:
+    0 22px 42px -16px rgba(0, 31, 72, 0.22),
+    0 8px 18px -8px rgba(37, 99, 235, 0.14);
+}
+
+.dark .siapp-studio-card:hover {
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow:
+    0 22px 44px -16px rgba(0, 0, 0, 0.7),
+    0 8px 20px -8px rgba(37, 99, 235, 0.24);
+}
+
+/* Tarjetas colgantes estilo NextGen Graphics */
+.siapp-hanging-rail {
+  position: relative;
+}
+
+.siapp-hanging-rail::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 4%;
+  right: 4%;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(29, 99, 214, 0.18) 0%, #1D63D6 18%, #001F48 50%, #1D63D6 82%, rgba(29, 99, 214, 0.18) 100%);
+  border-radius: 999px;
+  z-index: 1;
+}
+
+.dark .siapp-hanging-rail::before {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.18) 0%, #3B82F6 25%, #60A5FA 50%, #3B82F6 75%, rgba(59, 130, 246, 0.18) 100%);
+}
+
+.siapp-hanging-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 3px solid #1D63D6;
+  background: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(0, 31, 72, 0.15);
+  margin: 0 auto -11px auto;
+  position: relative;
+  z-index: 3;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.dark .siapp-hanging-ring {
+  background: #0F172A;
+  border-color: #3B82F6;
+}
+
+.siapp-hanging-wrap:hover .siapp-hanging-ring,
+.siapp-hanging-wrap.is-active .siapp-hanging-ring {
+  transform: scale(1.16);
+  border-color: #FF7300;
+}
+
+.siapp-hanging-card {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 20px;
+  box-shadow:
+    0 18px 36px -18px rgba(0, 31, 72, 0.18),
+    0 4px 12px -6px rgba(0, 31, 72, 0.06);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.dark .siapp-hanging-card {
+  background: linear-gradient(180deg, #0F172A 0%, #0B1221 100%);
+  border-color: rgba(51, 65, 85, 0.9);
+  box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.6);
+}
+
+.siapp-hanging-wrap:hover .siapp-hanging-card,
+.siapp-hanging-wrap.is-active .siapp-hanging-card {
+  transform: translateY(-6px);
+  border-color: rgba(29, 99, 214, 0.55);
+  box-shadow:
+    0 26px 46px -18px rgba(0, 31, 72, 0.24),
+    0 8px 18px -8px rgba(37, 99, 235, 0.18);
+}
+
+.siapp-hanging-wrap.is-active .siapp-hanging-card {
+  border-color: #FF7300;
+}
+
+/* Nodos orbitales clicables (SmoothAi) */
+.siapp-orbital-node {
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.siapp-orbital-node:hover,
+.siapp-orbital-node.is-active {
+  transform: translateY(-5px) scale(1.05);
+}
+
+.siapp-orbital-circle {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(29, 99, 214, 0.2);
+  box-shadow:
+    0 12px 26px -10px rgba(0, 31, 72, 0.18),
+    0 0 0 5px rgba(255, 255, 255, 0.72);
+  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .siapp-orbital-circle {
+  background: #0F172A;
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow:
+    0 12px 26px -10px rgba(0, 0, 0, 0.5),
+    0 0 0 5px rgba(15, 23, 42, 0.75);
+}
+
+.siapp-orbital-node:hover .siapp-orbital-circle,
+.siapp-orbital-node.is-active .siapp-orbital-circle {
+  background: linear-gradient(145deg, #1D63D6 0%, #001F48 100%);
+  border-color: #1D63D6;
+  color: #FFFFFF;
+  box-shadow:
+    0 18px 34px -10px rgba(29, 99, 214, 0.48),
+    0 0 0 7px rgba(37, 99, 235, 0.16);
+}
+
+.siapp-orbital-node:hover .siapp-orbital-circle i,
+.siapp-orbital-node.is-active .siapp-orbital-circle i {
+  color: #FFFFFF !important;
+}
+
+/* Mockup Laptop realista */
+.siapp-laptop-lid {
+  background: linear-gradient(145deg, #1E293B 0%, #0B1220 100%);
+  border-radius: 18px 18px 4px 4px;
+  padding: 8px 8px 7px 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 28px 60px -20px rgba(0, 31, 72, 0.36),
+    0 10px 22px -10px rgba(0, 31, 72, 0.16);
+}
+
+.siapp-laptop-base {
+  height: 11px;
+  margin: 0 -14px;
+  background: linear-gradient(180deg, #CBD5E1 0%, #94A3B8 48%, #475569 100%);
+  border-radius: 2px 2px 14px 14px;
+  position: relative;
+  box-shadow: 0 12px 24px -8px rgba(0, 31, 72, 0.28);
+}
+
+.siapp-laptop-base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 4px;
+  background: #64748B;
+  border-radius: 0 0 4px 4px;
+}
+
+/* Etiqueta colgante 2027 */
+@keyframes siappHangSwing {
+  0%, 100% { transform: rotate(-2.8deg); }
+  50% { transform: rotate(2.4deg); }
+}
+
+.siapp-hang-tag {
+  transform-origin: top center;
+  animation: siappHangSwing 5.4s ease-in-out infinite;
+  filter: drop-shadow(0 18px 24px rgba(0, 31, 72, 0.22));
+  transition: filter 0.3s ease;
+}
+
+.siapp-hang-tag:hover {
+  animation-play-state: paused;
+  filter: drop-shadow(0 24px 32px rgba(255, 115, 0, 0.34));
+}
+
+/* Transiciones Vue de paneles interactivos */
+.siapp-panel-morph-enter-active,
+.siapp-panel-morph-leave-active {
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.siapp-panel-morph-enter-from {
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+}
+
+.siapp-panel-morph-leave-to {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.985);
+}
+
+.siapp-lightbox-enter-active,
+.siapp-lightbox-leave-active {
+  transition: opacity 0.22s ease;
+}
+
+.siapp-lightbox-enter-from,
+.siapp-lightbox-leave-to {
+  opacity: 0;
+}
+
+/* Animación pulso circuito (Innoture) */
+@keyframes circuitDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.siapp-circuit-animated {
+  stroke-dasharray: 6 8;
+  animation: circuitDash 1.8s linear infinite;
 }
