@@ -9,6 +9,20 @@ const whatsappPostSolicitudUrl = computed(() =>
   `https://wa.me/${whatsappNumero.value}?text=Hola,%20acabo%20de%20enviar%20mi%20solicitud%20de%20informaci%C3%B3n`
 );
 
+const whatsappFallbackUrl = computed(() => {
+  const texto = [
+    'Hola, quiero solicitar una demo de SIAPP:',
+    form.value.nombreCompleto ? `Nombre: ${form.value.nombreCompleto.trim()}` : '',
+    form.value.nombreInstitucion ? `Institución: ${form.value.nombreInstitucion.trim()}` : '',
+    form.value.telefono ? `Teléfono: ${form.value.telefono.trim()}` : '',
+    form.value.correo ? `Correo: ${form.value.correo.trim()}` : '',
+    form.value.mensaje ? `Consulta: ${form.value.mensaje.trim()}` : ''
+  ]
+    .filter(Boolean)
+    .join('\n');
+  return `https://wa.me/${whatsappNumero.value}?text=${encodeURIComponent(texto)}`;
+});
+
 onMounted(async () => {
   const config = await obtenerConfiguracionWhatsApp();
   if (config?.numero) {
@@ -54,7 +68,7 @@ const handleSubmit = async () => {
       mensaje: form.value.mensaje ? form.value.mensaje.trim() : ''
     };
 
-    const res = await apiClient.post('/contacto/enviar-mensaje', payload);
+    const res = await apiClient.post('/portal-cliente/contacto/enviar-mensaje', payload);
     if (res.data) {
       isSuccess.value = true;
     }
@@ -131,9 +145,20 @@ const resetForm = () => {
     <form v-else @submit.prevent="handleSubmit" class="space-y-5">
       
       <!-- Mensaje de Error si ocurre -->
-      <div v-if="errorMessage" class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-3">
-        <i class="fa-solid fa-triangle-exclamation text-base shrink-0"></i>
-        <span>{{ errorMessage }}</span>
+      <div v-if="errorMessage" class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-triangle-exclamation text-base shrink-0"></i>
+          <span>{{ errorMessage }}</span>
+        </div>
+        <a
+          :href="whatsappFallbackUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold inline-flex items-center gap-1.5 shrink-0"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Enviar por WhatsApp</span>
+        </a>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">

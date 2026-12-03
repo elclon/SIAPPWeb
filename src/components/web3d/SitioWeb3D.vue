@@ -374,6 +374,20 @@ function closeLightbox() {
   lightboxImage.value = null;
 }
 
+const whatsappFallbackUrl = computed(() => {
+  const texto = [
+    'Hola, quiero solicitar una demo de SIAPP:',
+    contactForm.value.nombreCompleto ? `Nombre: ${contactForm.value.nombreCompleto.trim()}` : '',
+    contactForm.value.nombreInstitucion ? `Institución: ${contactForm.value.nombreInstitucion.trim()}` : '',
+    contactForm.value.telefono ? `Teléfono: ${contactForm.value.telefono.trim()}` : '',
+    contactForm.value.correo ? `Correo: ${contactForm.value.correo.trim()}` : '',
+    contactForm.value.mensaje ? `Consulta: ${contactForm.value.mensaje.trim()}` : ''
+  ]
+    .filter(Boolean)
+    .join('\n');
+  return `https://wa.me/${waConfig.value.numero}?text=${encodeURIComponent(texto)}`;
+});
+
 async function handleContactSubmit() {
   if (isSubmitting.value) return;
   contactError.value = '';
@@ -387,7 +401,7 @@ async function handleContactSubmit() {
       tipoInstitucion: contactForm.value.tipoInstitucion,
       mensaje: contactForm.value.mensaje ? contactForm.value.mensaje.trim() : ''
     };
-    const res = await apiClient.post('/contacto/enviar-mensaje', payload);
+    const res = await apiClient.post('/portal-cliente/contacto/enviar-mensaje', payload);
     if (res.data) {
       isContactSuccess.value = true;
     }
@@ -397,7 +411,7 @@ async function handleContactSubmit() {
     } else if (err.response?.data?.title) {
       contactError.value = err.response.data.title;
     } else {
-      contactError.value = 'No pudimos enviar el formulario. Escríbenos directamente por WhatsApp.';
+      contactError.value = 'No pudimos enviar el formulario en este momento. Puedes enviarnos tus datos en un clic por WhatsApp.';
     }
   } finally {
     isSubmitting.value = false;
@@ -830,7 +844,7 @@ onUnmounted(() => {
             <p class="mt-2 text-center text-xs sm:text-sm lg:text-[15px] text-slate-600 max-w-2xl leading-relaxed">
               Con <strong class="text-[#001F48]">SIAPP</strong> integras gestión académica,
               <strong class="text-[#1D63D6]">aula virtual propia</strong>, cobranzas en línea y facturación SUNAT.
-              <span class="text-[#FF7300] font-semibold"> Toca cualquier módulo para ir directo a su escena 3D.</span>
+              <span class="text-[#FF7300] font-semibold"> Toca cualquier módulo para ver sus características.</span>
             </p>
 
             <!-- Mapa Orbital 3D + Laptop + Smartphone -->
@@ -2195,7 +2209,17 @@ onUnmounted(() => {
                   </div>
 
                   <form v-else @submit.prevent="handleContactSubmit" class="space-y-2.5">
-                    <div v-if="contactError" class="p-2.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-100 text-[11px]">{{ contactError }}</div>
+                    <div v-if="contactError" class="p-2.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-100 text-[11px] flex flex-wrap items-center justify-between gap-2">
+                      <span>{{ contactError }}</span>
+                      <a
+                        :href="whatsappFallbackUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-2.5 py-1 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold inline-flex items-center gap-1 shrink-0"
+                      >
+                        <i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp
+                      </a>
+                    </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <input v-model="contactForm.nombreCompleto" type="text" required placeholder="Nombre completo *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-blue-200/70 text-xs focus:outline-none focus:border-[#FF9238] focus:bg-white/15" />
