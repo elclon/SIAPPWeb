@@ -1162,28 +1162,81 @@ onUnmounted(() => {
               </p>
             </div>
 
-            <!-- Hub Circuito con Líneas SVG Animadas -->
-            <div>
-              <svg class="hidden lg:block pointer-events-none absolute inset-0 w-full h-full z-0" viewBox="0 0 1000 340" fill="none" preserveAspectRatio="none">
-                <path d="M 275 68 L 365 68 L 400 135 L 430 135" :stroke="activeCircuitId === 'academico' ? '#FF7300' : '#2563EB'" :stroke-width="activeCircuitId === 'academico' ? 2.8 : 1.7" class="arc-animated" />
-                <path d="M 275 170 L 420 170" :stroke="activeCircuitId === 'aula-virtual' ? '#FF7300' : '#2563EB'" :stroke-width="activeCircuitId === 'aula-virtual' ? 2.8 : 1.7" class="arc-animated" />
-                <path d="M 275 272 L 365 272 L 400 205 L 430 205" :stroke="activeCircuitId === 'pagos-online' ? '#FF7300' : '#2563EB'" :stroke-width="activeCircuitId === 'pagos-online' ? 2.8 : 1.7" class="arc-animated" />
+            <!-- Hub Circuito con Líneas SVG Animadas (Contenedor relativo alineado al 100% con las 6 cajas) -->
+            <div class="relative py-2">
+              <svg
+                class="hidden lg:block pointer-events-none absolute inset-0 w-full h-full z-0"
+                viewBox="0 0 1000 300"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                <!-- Conectores Izquierda (salen del borde derecho exacto de cada caja: x=322 -> entran al bisel de la laptop: x=388) -->
+                <path
+                  d="M 322 50 L 358 50 L 388 105"
+                  :stroke="activeCircuitId === 'academico' ? '#FF7300' : '#2563EB'"
+                  :stroke-width="activeCircuitId === 'academico' ? 2.6 : 1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"
+                  class="arc-animated"
+                />
+                <path
+                  d="M 322 150 L 388 150"
+                  :stroke="activeCircuitId === 'aula-virtual' ? '#FF7300' : '#2563EB'"
+                  :stroke-width="activeCircuitId === 'aula-virtual' ? 2.6 : 1.6"
+                  stroke-linecap="round"
+                  vector-effect="non-scaling-stroke"
+                  class="arc-animated"
+                />
+                <path
+                  d="M 322 250 L 358 250 L 388 195"
+                  :stroke="activeCircuitId === 'pagos-online' ? '#FF7300' : '#2563EB'"
+                  :stroke-width="activeCircuitId === 'pagos-online' ? 2.6 : 1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"
+                  class="arc-animated"
+                />
 
-                <path d="M 725 68 L 635 68 L 600 135 L 570 135" :stroke="activeCircuitId === 'sunat' ? '#FF7300' : '#2563EB'" :stroke-width="activeCircuitId === 'sunat' ? 2.8 : 1.7" class="arc-animated" />
-                <path d="M 725 170 L 580 170" :stroke="activeCircuitId === 'carnets-bi' ? '#FF7300' : '#2563EB'" :stroke-width="activeCircuitId === 'carnets-bi' ? 2.8 : 1.7" class="arc-animated" />
-                <path d="M 725 272 L 635 272 L 600 205 L 570 205" :stroke="activeCircuitId === 'portales' ? '#FF7300' : '#2563EB'" :stroke-width="activeCircuitId === 'portales' ? 2.8 : 1.7" class="arc-animated" />
+                <!-- Conectores Derecha (salen del borde izquierdo exacto de cada caja: x=678 -> entran al bisel de la laptop: x=612) -->
+                <path
+                  d="M 678 50 L 642 50 L 612 105"
+                  :stroke="activeCircuitId === 'sunat' ? '#FF7300' : '#2563EB'"
+                  :stroke-width="activeCircuitId === 'sunat' ? 2.6 : 1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"
+                  class="arc-animated"
+                />
+                <path
+                  d="M 678 150 L 612 150"
+                  :stroke="activeCircuitId === 'carnets-bi' ? '#FF7300' : '#2563EB'"
+                  :stroke-width="activeCircuitId === 'carnets-bi' ? 2.6 : 1.6"
+                  stroke-linecap="round"
+                  vector-effect="non-scaling-stroke"
+                  class="arc-animated"
+                />
+                <path
+                  d="M 678 250 L 642 250 L 612 195"
+                  :stroke="activeCircuitId === 'portales' ? '#FF7300' : '#2563EB'"
+                  :stroke-width="activeCircuitId === 'portales' ? 2.6 : 1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  vector-effect="non-scaling-stroke"
+                  class="arc-animated"
+                />
               </svg>
 
-              <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                 <!-- Izquierda: Selecciona el módulo sin cambiar de escena -->
-                <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 assemble-stagger-left">
+                <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 gap-3 assemble-stagger-left">
                   <button
                     v-for="mod in circuitModules.slice(0, 3)"
                     :key="mod.id"
                     type="button"
                     @click="activeCircuitId = mod.id"
                     :class="[
-                      'w-full text-left p-3 rounded-2xl border transition-all flex items-center gap-3 cursor-pointer',
+                      'w-full h-full text-left p-3 rounded-2xl border transition-all flex items-center gap-3 cursor-pointer',
                       activeCircuitId === mod.id
                         ? 'bg-[#001F48] text-white border-[#FF7300] shadow-lg scale-[1.02]'
                         : 'bg-white text-[#001F48] border-slate-200 hover:border-[#1D63D6] hover:bg-blue-50/40'
@@ -1236,14 +1289,14 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Derecha: Selecciona el módulo sin cambiar de escena -->
-                <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 assemble-stagger-right">
+                <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 gap-3 assemble-stagger-right">
                   <button
                     v-for="mod in circuitModules.slice(3, 6)"
                     :key="mod.id"
                     type="button"
                     @click="activeCircuitId = mod.id"
                     :class="[
-                      'w-full text-left p-3 rounded-2xl border transition-all flex items-center gap-3 cursor-pointer',
+                      'w-full h-full text-left p-3 rounded-2xl border transition-all flex items-center gap-3 cursor-pointer',
                       activeCircuitId === mod.id
                         ? 'bg-[#001F48] text-white border-[#FF7300] shadow-lg scale-[1.02]'
                         : 'bg-white text-[#001F48] border-slate-200 hover:border-[#1D63D6] hover:bg-blue-50/40'
@@ -2090,19 +2143,23 @@ onUnmounted(() => {
               </h2>
             </div>
 
-            <!-- Bloque Radial Compacto (Webvie Solutions) -->
+            <!-- Bloque Radial Compacto (Webvie Solutions con efecto limpio de selección como Circuito) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-              <div class="lg:col-span-4 space-y-2 assemble-stagger-left">
+              <div class="lg:col-span-4 space-y-2.5 assemble-stagger-left">
                 <button
                   v-for="ben in executiveBenefits.slice(0, 3)"
                   :key="ben.num"
                   type="button"
-                  @mouseenter="activeBenefitNum = ben.num"
                   @click="activeBenefitNum = ben.num"
-                  :class="['w-full text-left p-2.5 rounded-xl border transition-all flex items-start gap-2.5 cursor-pointer', activeBenefitNum === ben.num ? 'bg-[#001F48] text-white border-[#1D63D6] shadow-md' : 'card-3d text-[#001F48]']"
+                  :class="[
+                    'w-full text-left p-2.5 rounded-2xl border transition-all flex items-start gap-2.5 cursor-pointer',
+                    activeBenefitNum === ben.num
+                      ? 'bg-[#001F48] text-white border-[#FF7300] shadow-lg scale-[1.02]'
+                      : 'bg-white text-[#001F48] border-slate-200 hover:border-[#1D63D6] hover:bg-blue-50/40'
+                  ]"
                 >
                   <div :class="['w-8 h-8 rounded-lg flex items-center justify-center text-sm shrink-0', activeBenefitNum === ben.num ? 'bg-[#FF7300] text-white' : 'bg-orange-50 text-[#FF7300]']"><i :class="ben.icon"></i></div>
-                  <div>
+                  <div class="min-w-0 flex-1">
                     <div class="text-[11.5px] font-bold leading-tight">{{ ben.title }}</div>
                     <p :class="activeBenefitNum === ben.num ? 'text-blue-100' : 'text-slate-500'" class="text-[10px] mt-0.5 leading-snug">{{ ben.desc }}</p>
                   </div>
@@ -2125,17 +2182,21 @@ onUnmounted(() => {
                 </div>
               </div>
 
-              <div class="lg:col-span-4 space-y-2 assemble-stagger-right">
+              <div class="lg:col-span-4 space-y-2.5 assemble-stagger-right">
                 <button
                   v-for="ben in executiveBenefits.slice(3, 6)"
                   :key="ben.num"
                   type="button"
-                  @mouseenter="activeBenefitNum = ben.num"
                   @click="activeBenefitNum = ben.num"
-                  :class="['w-full text-left p-2.5 rounded-xl border transition-all flex items-start gap-2.5 cursor-pointer', activeBenefitNum === ben.num ? 'bg-[#001F48] text-white border-[#1D63D6] shadow-md' : 'card-3d text-[#001F48]']"
+                  :class="[
+                    'w-full text-left p-2.5 rounded-2xl border transition-all flex items-start gap-2.5 cursor-pointer',
+                    activeBenefitNum === ben.num
+                      ? 'bg-[#001F48] text-white border-[#FF7300] shadow-lg scale-[1.02]'
+                      : 'bg-white text-[#001F48] border-slate-200 hover:border-[#1D63D6] hover:bg-blue-50/40'
+                  ]"
                 >
                   <div :class="['w-8 h-8 rounded-lg flex items-center justify-center text-sm shrink-0', activeBenefitNum === ben.num ? 'bg-[#FF7300] text-white' : 'bg-orange-50 text-[#FF7300]']"><i :class="ben.icon"></i></div>
-                  <div>
+                  <div class="min-w-0 flex-1">
                     <div class="text-[11.5px] font-bold leading-tight">{{ ben.title }}</div>
                     <p :class="activeBenefitNum === ben.num ? 'text-blue-100' : 'text-slate-500'" class="text-[10px] mt-0.5 leading-snug">{{ ben.desc }}</p>
                   </div>
