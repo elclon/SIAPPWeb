@@ -80,6 +80,7 @@
                   editor-type="dxColorBox"
                   :editor-options="colorFondoOptions"
                 >
+                  <DxLabel text="Color de Fondo TopBar" />
                   <DxRequiredRule message="El color de fondo es requerido" />
                 </DxSimpleItem>
 
@@ -88,6 +89,7 @@
                   editor-type="dxColorBox"
                   :editor-options="colorTextoOptions"
                 >
+                  <DxLabel text="Color de Texto TopBar" />
                   <DxRequiredRule message="El color del texto es requerido" />
                 </DxSimpleItem>
               </DxGroupItem>
@@ -279,7 +281,8 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue';
-import DxForm, { DxGroupItem, DxSimpleItem, DxRequiredRule } from 'devextreme-vue/form';
+import 'devextreme/ui/color_box';
+import DxForm, { DxGroupItem, DxSimpleItem, DxLabel, DxRequiredRule } from 'devextreme-vue/form';
 import DxFileUploader from 'devextreme-vue/file-uploader';
 import { DxButton } from 'devextreme-vue/button';
 import { confirm } from 'devextreme/ui/dialog';
@@ -360,16 +363,22 @@ const colorFondoOptions = computed(() => ({
   applyButtonText: 'Aplicar',
   cancelButtonText: 'Cancelar',
   stylingMode: 'outlined',
-  label: 'Color de Fondo TopBar',
-  labelMode: 'floating'
+  labelMode: 'hidden',
+  openOnFieldClick: true,
+  dropDownOptions: {
+    container: 'body'
+  }
 }));
 
 const colorTextoOptions = computed(() => ({
   applyButtonText: 'Aplicar',
   cancelButtonText: 'Cancelar',
   stylingMode: 'outlined',
-  label: 'Color de Texto e Iconos',
-  labelMode: 'floating'
+  labelMode: 'hidden',
+  openOnFieldClick: true,
+  dropDownOptions: {
+    container: 'body'
+  }
 }));
 
 // Estilos del Simulador en Vivo

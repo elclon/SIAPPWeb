@@ -29,12 +29,15 @@ dx-license-trigger,
   z-index: -9999 !important;
 }
 
-/* Aislamiento estricto de overlays DevExtreme y Quill */
-.dx-overlay-wrapper,
-.dx-popup-wrapper,
-.dx-popup-normal {
+/* Aislamiento de modales DevExtreme y Quill sin recortar desplegables (dxColorBox, dxSelectBox, dxDateBox) */
+.dx-popup-normal:not(.dx-dropdowneditor-overlay):not(.dx-colorbox-overlay) {
   overflow-x: hidden !important;
   max-width: 100vw !important;
+}
+
+.dx-overlay-wrapper.dx-dropdowneditor-overlay,
+.dx-overlay-wrapper.dx-colorbox-overlay {
+  overflow: visible !important;
 }
 
 .dx-htmleditor {

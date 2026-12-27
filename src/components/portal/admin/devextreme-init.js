@@ -6,7 +6,9 @@ import esMessages from 'devextreme/localization/messages/es.json';
 import { licenseKey } from './devextreme-license';
 
 import 'devextreme/ui/select_box';
+import 'devextreme/ui/color_box';
 import 'devextreme/ui/date_box';
+import 'devextreme/ui/file_uploader';
 import 'devextreme/ui/text_box';
 import 'devextreme/ui/check_box';
 import 'devextreme/ui/number_box';

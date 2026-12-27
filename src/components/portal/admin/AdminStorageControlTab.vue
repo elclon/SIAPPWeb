@@ -250,7 +250,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { DxDataGrid, DxColumn, DxSearchPanel, DxPaging, DxPager, DxSelection } from 'devextreme-vue/data-grid';
 import { DxSelectBox } from 'devextreme-vue/select-box';
 import { DxButton } from 'devextreme-vue/button';
@@ -294,7 +294,7 @@ const comboModulos = [
 ];
 
 const comboInstituciones = computed(() => {
-  const items = [{ id: '', text: 'Conexión por defecto' }];
+  const items = [];
   if (props.empresas && props.empresas.length > 0) {
     props.empresas.forEach(emp => {
       const cod = (emp.codigoConexion || emp.subdominioSIAPP || '').trim();
@@ -326,16 +326,27 @@ const onSelectionChanged = (e) => {
 };
 
 const cargarCandidatos = async () => {
+  if (!filtroInstitucion.value) {
+    resumen.value = {
+      totalArchivos: 0,
+      totalBytes: 0,
+      totalMegabytes: 0,
+      diasRetencionConfigurados: 90,
+      dryRunActivo: true,
+      archivos: []
+    };
+    return;
+  }
+
   isCargando.value = true;
   selectedIds.value = [];
   selectedRows.value = [];
   try {
-    const params = {};
+    const params = {
+      codigoConexion: filtroInstitucion.value
+    };
     if (filtroModulo.value && filtroModulo.value !== 'TODOS') {
       params.modulo = filtroModulo.value;
-    }
-    if (filtroInstitucion.value) {
-      params.codigoConexion = filtroInstitucion.value;
     }
     const { data } = await apiClient.get('/storage-control/candidatos', { params });
     resumen.value = data || {
@@ -422,7 +433,19 @@ const ejecutarDepuracion = async (dryRun) => {
   }
 };
 
+watch(comboInstituciones, (lista) => {
+  if (!filtroInstitucion.value && lista.length > 0) {
+    filtroInstitucion.value = lista[0].id;
+    cargarCandidatos();
+  }
+}, { immediate: true });
+
 onMounted(() => {
-  cargarCandidatos();
+  if (filtroInstitucion.value) {
+    cargarCandidatos();
+  } else if (comboInstituciones.value.length > 0) {
+    filtroInstitucion.value = comboInstituciones.value[0].id;
+    cargarCandidatos();
+  }
 });
 </script>
