@@ -16,6 +16,7 @@ import AdminNotificacionesTab from './admin/AdminNotificacionesTab.vue';
 import AdminNotificacionModal from './admin/AdminNotificacionModal.vue';
 import AdminAplicarNotificacionModal from './admin/AdminAplicarNotificacionModal.vue';
 import AdminUsuariosConectadosTab from './admin/AdminUsuariosConectadosTab.vue';
+import AdminStorageControlTab from './admin/AdminStorageControlTab.vue';
 import AdminLogin from './admin/AdminLogin.vue';
 import dialogService from '@/services/dialogService';
 
@@ -385,6 +386,16 @@ onMounted(() => {
           <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
       </button>
+
+      <button
+        type="button"
+        @click="tabPrincipal = 'storage'"
+        :class="tabPrincipal === 'storage' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm font-bold' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'"
+        class="px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition-all cursor-pointer"
+      >
+        <i class="fa-light fa-hard-drive text-sm text-amber-500"></i>
+        <span>Control de Archivos</span>
+      </button>
     </div>
 
     <!-- VISTA TAB 1: EMPRESAS, MANUALES, FACTURACIÓN Y ASPECTO -->
@@ -451,6 +462,13 @@ onMounted(() => {
     <!-- VISTA TAB 3: USUARIOS CONECTADOS EN TIEMPO REAL -->
     <div v-else-if="tabPrincipal === 'conectados'">
       <AdminUsuariosConectadosTab
+        :empresas="empresas"
+      />
+    </div>
+
+    <!-- VISTA TAB 4: CENTRO DE CONTROL DE ARCHIVOS (AZURE STORAGE) -->
+    <div v-else-if="tabPrincipal === 'storage'">
+      <AdminStorageControlTab
         :empresas="empresas"
       />
     </div>
